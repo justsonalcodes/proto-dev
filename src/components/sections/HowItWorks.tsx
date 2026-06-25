@@ -1,0 +1,50 @@
+"use client";
+
+import { SettingsIcon } from "@/components/icons";
+import { PdfDownloadButton } from "@/components/ui/PdfDownloadButton";
+import { useLanguage } from "@/i18n/LanguageProvider";
+
+const stepImages = [
+  "/images/how-it-works-step-1.svg",
+  "/images/how-it-works-step-2.svg",
+  "/images/how-it-works-step-3.svg",
+];
+
+export function HowItWorks() {
+  const { t } = useLanguage();
+  return (
+    <section id="how" className="scroll-mt-24 bg-neutral-100 py-16">
+      <div className="mx-auto max-w-5xl px-6 text-center">
+        <h2 className="flex flex-wrap items-center justify-center gap-2 text-3xl font-semibold text-black md:text-5xl">
+          <SettingsIcon className="h-12 w-12 shrink-0" />
+          {t.how.title}
+        </h2>
+        <p className="mt-3 text-neutral-600">{t.how.subtitle}</p>
+
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {t.how.steps.map((step, index) => (
+            <div key={step.title}>
+              <div className="flex h-40 items-center justify-center">
+                <img
+                  src={stepImages[index]}
+                  alt={step.alt}
+                  width={280}
+                  height={160}
+                  className="h-full w-auto max-w-full object-contain"
+                />
+              </div>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <span className="flex h-8 w-7 items-center justify-center rounded-full bg-krib-red text-2xl text-neutral-50">
+                  {index + 1}
+                </span>
+                <span className="font-bold">{step.title}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <PdfDownloadButton className="mt-10">{t.how.cta}</PdfDownloadButton>
+      </div>
+    </section>
+  );
+}
