@@ -1,7 +1,7 @@
 "use client";
 
 import { FileDownloadIcon, UserPlusIcon } from "@/components/icons";
-import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
+import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function InviteSection() {

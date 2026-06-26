@@ -5,6 +5,7 @@ export { EyeOffIcon, type EyeOffIconProps } from "./EyeOffIcon";
 export { FairProtectionIcon } from "./FairProtectionIcon";
 export { FileDownloadIcon } from "./FileDownloadIcon";
 export { GooglePlayIcon } from "./GooglePlayIcon";
+export { LineIcon } from "./LineIcon";
 export { MenuIcon } from "./MenuIcon";
 export { RealWorkScoreIcon } from "./RealWorkScoreIcon";
 export { RulesAndFeesIcon } from "./RulesAndFeesIcon";

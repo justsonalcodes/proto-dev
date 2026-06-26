@@ -1,0 +1,89 @@
+"use client";
+
+import Image from "next/image";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { Carousel } from "@/components/ui/Carousel";
+import { heroContent } from "./heroContent";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { AppStoreButtons } from "../AppStoreButtons";
+import { LineIcon } from "../icons";
+import { HelperGetsJobsButton } from "../ui/HelperGetsJobsButton";
+import { OwnerSeeksWorkersButton } from "../ui/OwnerSeeksWorkersButton";
+
+/**
+ * Mockup hero: a crossfading background carousel that reflects the active slide
+ * in the calendar stat badge, with a left-aligned pitch, an EN/TH language
+ * switch, and dual Helper / Owner download cards.
+ */
+export function HeroStage() {
+  const { locale } = useLanguage();
+  const content = heroContent[locale];
+
+  return (
+    <Carousel
+      slides={content.slides}
+      className="relative isolate flex min-h-[max(100svh,1000px)] flex-col overflow-hidden bg-stone-900 text-white"
+      dotsLeft={
+        <div className="flex flex-col items-start gap-4">
+          <HelperGetsJobsButton
+            title={content.helperButton.title}
+            subtitle={content.helperButton.subtitle}
+            ariaLabel={content.helperButton.ariaLabel}
+            href="#download"
+          />
+          <AppStoreButtons className="gap-6" />
+        </div>
+      }
+      dotsRight={
+        <div className="flex flex-col items-end gap-4">
+          <OwnerSeeksWorkersButton
+            title={content.ownerButton.title}
+            subtitle={content.ownerButton.subtitle}
+            ariaLabel={content.ownerButton.ariaLabel}
+            href="#download"
+          />
+          <AppStoreButtons className="gap-6" />
+        </div>
+      }
+    >
+      {/* ── Pitch / copy (from screen top; sits under top bar) ───────── */}
+      <div className="absolute inset-x-0 top-0 z-10 px-5 sm:px-20 ">
+        <div className="max-w-md lg:max-w-lg bg-[#00000066] pt-[96px] px-[36px] pb-[24px] rounded-bl-3xl rounded-br-3xl">
+          <Image
+            src={content.wordmarkSrc}
+            alt={content.wordmarkAlt}
+            width={317}
+            height={147}
+            priority
+            className="h-auto w-full max-w-[280px] sm:max-w-[317px]"
+          />
+          <p className="mt-6 max-w-sm text-2xl leading-relaxed text-white/90">
+            {content.description1}
+          </p>
+          <p className="mt-7 text-lg font-extrabold text-amber-400 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+            {content.guaranteeLine}
+          </p>
+        </div>
+      </div>
+
+      {/* ── Top bar: LINE contact + language switch ────────────────────── */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-end gap-3 px-5 pt-5 sm:px-8 sm:pt-6">
+        <a
+          href="https://line.me"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contact krib on LINE"
+          className="pointer-events-auto block shadow-lg transition-transform hover:scale-105"
+        >
+          <LineIcon className="h-10 w-10" />
+        </a>
+        <div className="pointer-events-auto">
+          <LanguageSwitch />
+        </div>
+      </div>
+
+      {/* Spacer keeps carousel controls pinned to the bottom */}
+      <div className="flex-1" aria-hidden="true" />
+    </Carousel>
+  );
+}

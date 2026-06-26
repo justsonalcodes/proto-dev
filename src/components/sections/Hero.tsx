@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
+import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const heroImageSrc = "/images/hero-owner-welcome.png";
