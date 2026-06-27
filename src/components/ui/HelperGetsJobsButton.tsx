@@ -14,7 +14,7 @@ export function HelperGetsJobsButton({
   title,
   subtitle,
   ariaLabel,
-  href = "#download",
+  href = "/helper",
   onClick,
   className,
 }: Props) {

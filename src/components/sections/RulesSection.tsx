@@ -17,8 +17,8 @@ const infoIcons: (((props: EyeOffIconProps) => React.JSX.Element) | null)[] = [
 export function RulesSection() {
   const { t } = useLanguage();
   return (
-    <section id="rules" className="scroll-mt-24 bg-white py-20">
-      <div className="mx-auto max-w-5xl px-6 text-center">
+    <section id="rules" className="scroll-mt-24 bg-white py-20 px-12">
+      <div className="mx-auto w-full max-w-8xl text-center">
         <h2 className="flex flex-wrap items-center justify-center gap-3 text-3xl font-semibold text-black md:text-5xl">
           <RulesAndFeesIcon className="h-8 w-8 shrink-0" />
           {t.rules.title}

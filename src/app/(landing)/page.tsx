@@ -1,4 +1,4 @@
-import { HeroStage } from "@/components/hero/HeroStage";
+import { HeroStage } from "@/app/(landing)/HeroStage";
 
 export default function Home() {
   return (

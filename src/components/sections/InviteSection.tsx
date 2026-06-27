@@ -7,8 +7,8 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 export function InviteSection() {
   const { t } = useLanguage();
   return (
-    <section id="invite" className="scroll-mt-24 bg-white py-20">
-      <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
+    <section id="invite" className="scroll-mt-24 bg-white py-20 px-12">
+      <div className="mx-auto grid w-full max-w-8xl items-center gap-10 md:grid-cols-2">
         <div>
           <div className="flex flex-col gap-4">
             <h2 className="flex flex-wrap items-center gap-2 text-3xl font-semibold text-black md:text-5xl">

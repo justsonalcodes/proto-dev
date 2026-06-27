@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Carousel } from "@/components/ui/Carousel";
 import { heroContent } from "./heroContent";
-import { LanguageSwitch } from "./LanguageSwitch";
-import { AppStoreButtons } from "../AppStoreButtons";
-import { LineIcon } from "../icons";
-import { HelperGetsJobsButton } from "../ui/HelperGetsJobsButton";
-import { OwnerSeeksWorkersButton } from "../ui/OwnerSeeksWorkersButton";
+import { LanguageSwitch } from "../../components/ui/LanguageSwitch";
+import { AppStoreButtons } from "../../components/AppStoreButtons";
+import { LineIcon } from "../../components/icons";
+import { HelperGetsJobsButton } from "../../components/ui/HelperGetsJobsButton";
+import { OwnerSeeksWorkersButton } from "../../components/ui/OwnerSeeksWorkersButton";
 
 /**
  * Mockup hero: a crossfading background carousel that reflects the active slide
@@ -29,7 +29,7 @@ export function HeroStage() {
             title={content.helperButton.title}
             subtitle={content.helperButton.subtitle}
             ariaLabel={content.helperButton.ariaLabel}
-            href="#download"
+            href="/helper"
           />
           <AppStoreButtons className="gap-6" />
         </div>
@@ -40,12 +40,18 @@ export function HeroStage() {
             title={content.ownerButton.title}
             subtitle={content.ownerButton.subtitle}
             ariaLabel={content.ownerButton.ariaLabel}
-            href="#download"
+            href="/owner"
           />
           <AppStoreButtons className="gap-6" />
         </div>
       }
     >
+      {/* ── Bottom fade for CTA legibility ─────────────────────────────── */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[55%] bg-gradient-to-t from-black via-black/65 to-transparent"
+      />
+
       {/* ── Pitch / copy (from screen top; sits under top bar) ───────── */}
       <div className="absolute inset-x-0 top-0 z-10 px-5 sm:px-20 ">
         <div className="max-w-md lg:max-w-lg bg-[#00000066] pt-[96px] px-[36px] pb-[24px] rounded-bl-3xl rounded-br-3xl">

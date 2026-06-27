@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export type HeroRoleButtonProps = {
@@ -65,12 +66,19 @@ export function HeroRoleButton({
     );
   }
 
+  const linkClassName =
+    "inline-flex w-full shrink-0 items-center gap-4 hover:opacity-90";
+
+  if (href?.startsWith("/")) {
+    return (
+      <Link href={href} aria-label={ariaLabel} className={linkClassName}>
+        {content}
+      </Link>
+    );
+  }
+
   return (
-    <a
-      href={href}
-      aria-label={ariaLabel}
-      className="inline-flex w-full shrink-0 items-center gap-4 hover:opacity-90"
-    >
+    <a href={href} aria-label={ariaLabel} className={linkClassName}>
       {content}
     </a>
   );

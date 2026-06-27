@@ -13,8 +13,8 @@ const stepImages = [
 export function HowItWorks() {
   const { t } = useLanguage();
   return (
-    <section id="how" className="scroll-mt-24 bg-neutral-100 py-16">
-      <div className="mx-auto max-w-5xl px-6 text-center">
+    <section id="how" className="scroll-mt-24 bg-white py-16 px-12">
+      <div className="mx-auto w-full max-w-8xl text-center">
         <h2 className="flex flex-wrap items-center justify-center gap-2 text-3xl font-semibold text-black md:text-5xl">
           <SettingsIcon className="h-12 w-12 shrink-0" />
           {t.how.title}

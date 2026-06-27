@@ -55,7 +55,7 @@ export function Navbar() {
       <AnnouncementBar />
       <div
         className={`mx-auto transition-all duration-300 ${
-          expanded ? "w-full max-w-none" : "mt-4 w-[94%] max-w-7xl"
+          expanded ? "w-full max-w-none" : "mt-4 w-[94%] max-w-8xl"
         }`}
       >
         <div ref={navRef} className="relative">

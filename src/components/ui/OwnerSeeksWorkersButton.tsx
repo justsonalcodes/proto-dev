@@ -14,7 +14,7 @@ export function OwnerSeeksWorkersButton({
   title,
   subtitle,
   ariaLabel,
-  href = "#download",
+  href = "/owner",
   onClick,
   className,
 }: Props) {

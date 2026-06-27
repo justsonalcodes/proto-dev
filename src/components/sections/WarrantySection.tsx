@@ -13,8 +13,8 @@ const stepImages = [
 export function WarrantySection() {
   const { t } = useLanguage();
   return (
-    <section id="warranty" className="scroll-mt-24 bg-stone-100 py-20">
-      <div className="mx-auto max-w-5xl px-6 text-center">
+    <section id="warranty" className="scroll-mt-24 bg-stone-100 py-20 px-12">
+      <div className="mx-auto w-full max-w-8xl text-center">
         <h2 className="flex flex-wrap items-center justify-center gap-2 text-3xl font-semibold text-black md:text-5xl">
           <ShieldCheckIcon className="h-12 w-12 shrink-0" />
           {t.warranty.title}

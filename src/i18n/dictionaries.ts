@@ -26,8 +26,6 @@ const en = {
   },
   why: {
     title: "Why krib",
-    subtitle:
-      "We connect you with verified professionals who deliver exceptional service. Our platform ensures quality, reliability, and peace of mind for every job.",
     cards: [
       {
         title: "Real Work Score",
