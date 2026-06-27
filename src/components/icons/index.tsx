@@ -1,5 +1,6 @@
 export type { IconProps } from "./types";
 export { AppleIcon } from "./AppleIcon";
+export { ChevronDownIcon } from "./ChevronDownIcon";
 export { ChevronLeftIcon } from "./ChevronLeftIcon";
 export { EyeOffIcon, type EyeOffIconProps } from "./EyeOffIcon";
 export { FairProtectionIcon } from "./FairProtectionIcon";

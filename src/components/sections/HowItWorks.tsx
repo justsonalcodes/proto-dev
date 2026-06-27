@@ -15,16 +15,16 @@ export function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-24 bg-white py-16 px-12">
       <div className="mx-auto w-full max-w-8xl text-center">
-        <h2 className="flex flex-wrap items-center justify-center gap-2 text-3xl font-semibold text-black md:text-5xl">
+        <h2 className="flex flex-wrap items-center gap-2 text-3xl font-semibold text-black md:text-5xl">
           <SettingsIcon className="h-12 w-12 shrink-0" />
           {t.how.title}
         </h2>
-        <p className="mt-3 text-neutral-600">{t.how.subtitle}</p>
+        {/* <p className="mt-3 text-neutral-600">{t.how.subtitle}</p> */}
 
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {t.how.steps.map((step, index) => (
             <div key={step.title}>
-              <div className="flex h-40 items-center justify-center">
+              <div className="flex  items-center justify-center">
                 <img
                   src={stepImages[index]}
                   alt={step.alt}
