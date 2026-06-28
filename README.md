@@ -85,3 +85,4 @@ photo instead, drop it at `public/images/krib-hero.jpg` and swap `.hero-bg` for 
 `src/components/Hero.tsx`.
 # proto
 # proto
+# proto-landing
