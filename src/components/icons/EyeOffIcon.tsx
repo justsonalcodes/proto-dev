@@ -1,89 +1,46 @@
 import type { IconProps } from "./types";
 
+const sizeClasses = {
+  sm: "h-5 w-auto",
+  md: "h-8 w-auto",
+  lg: "h-12 w-auto",
+  xl: "h-[86px] w-auto",
+} as const;
+
 export type EyeOffIconProps = IconProps & {
-  /** Compact eye-off (default), or large eye-off for chip displays. */
-  variant?: "default" | "large";
+  /** Preset height; width follows the icon's natural aspect ratio (130×86). */
+  size?: keyof typeof sizeClasses;
 };
 
-/** Eye with slash — stroke style, inherits currentColor. */
-export function EyeOffIcon({ className, variant = "default" }: EyeOffIconProps) {
-  if (variant === "large") {
-    return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 48 48"
-        fill="none"
-        aria-hidden="true"
-        className={className}
-      >
-        <path
-          d="M21.4658 10.152C26.1246 9.59679 30.837 10.5816 34.8836 12.9561C38.9301 15.3305 42.0883 18.9641 43.8758 23.302C44.0425 23.751 44.0425 24.245 43.8758 24.694C43.1408 26.476 42.1694 28.151 40.9878 29.674"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M28.1678 28.316C27.0362 29.409 25.5206 30.0137 23.9474 30.0001C22.3742 29.9864 20.8693 29.3554 19.7569 28.2429C18.6444 27.1305 18.0134 25.6256 17.9997 24.0524C17.9861 22.4793 18.5908 20.9636 19.6838 19.832"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M34.958 34.9981C32.305 36.5696 29.345 37.5521 26.2788 37.8789C23.2126 38.2056 20.1119 37.869 17.1873 36.8918C14.2627 35.9147 11.5824 34.3198 9.32846 32.2156C7.07449 30.1113 5.29954 27.5468 4.12403 24.6961C3.95735 24.247 3.95735 23.7531 4.12403 23.3041C5.8973 19.0038 9.01738 15.3946 13.016 13.0181"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M4 4L44 44"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
+/** Eye-off mark from brand artwork — filled style, inherits currentColor. */
+export function EyeOffIcon({ className = "", size = "md" }: EyeOffIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
+      viewBox="0 0 130 86"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`${sizeClasses[size]} ${className}`.trim()}
     >
-      <path
-        d="M8.94434 4.22991C10.8855 3.99858 12.849 4.40893 14.5351 5.39829C16.2211 6.38764 17.537 7.90164 18.2818 9.70908C18.3513 9.89617 18.3513 10.102 18.2818 10.2891C17.9756 11.0316 17.5708 11.7295 17.0785 12.3641"
-        stroke="currentColor"
-        strokeWidth="1.66667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11.7368 11.7984C11.2653 12.2538 10.6338 12.5058 9.97828 12.5001C9.32278 12.4944 8.69575 12.2315 8.23223 11.768C7.76871 11.3045 7.50579 10.6774 7.50009 10.0219C7.4944 9.36644 7.74638 8.73493 8.20178 8.26343"
-        stroke="currentColor"
-        strokeWidth="1.66667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14.5656 14.5824C13.4602 15.2372 12.2268 15.6466 10.9492 15.7827C9.67165 15.9189 8.37973 15.7786 7.16113 15.3715C5.94253 14.9643 4.82576 14.2998 3.88661 13.423C2.94746 12.5462 2.2079 11.4777 1.7181 10.2899C1.64865 10.1028 1.64865 9.897 1.7181 9.70991C2.45696 7.91812 3.757 6.41428 5.4231 5.42407"
-        stroke="currentColor"
-        strokeWidth="1.66667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M1.6665 1.66675L18.3332 18.3334"
-        stroke="currentColor"
-        strokeWidth="1.66667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <g clipPath="url(#clip-eye-off)">
+        <path
+          d="M129.14 43.23C128.18 44.43 127.21 45.62 126.26 46.83C119.95 54.92 112.72 62.09 104.57 68.33C104.17 68.64 103.77 68.95 103.38 69.26C103.32 69.31 103.28 69.39 103.14 69.6C107.15 72.93 111.17 76.26 115.25 79.65C113.5 81.76 111.8 83.82 110.02 85.96C100.18 77.8 90.42 69.72 80.65 61.62C77.01 64.69 72.91 66.56 68.28 67.33C53.02 69.88 38.8 56.8 40.07 41.42C40.36 37.93 41.23 34.65 42.87 31.57C43.13 31.08 43.38 30.67 42.76 30.17C39.41 27.44 36.09 24.66 32.78 21.91C27.28 25.1 15.11 36.56 10.3 43.1C12.63 45.67 14.94 48.33 17.37 50.86C24.46 58.23 32.28 64.67 41.37 69.45C49.21 73.57 57.47 76.29 66.46 75.66C70.03 75.41 73.56 74.49 77.1 73.86C77.67 73.76 78.21 73.55 78.87 73.37C79.76 75.99 80.61 78.52 81.58 81.39C77.91 82.14 74.41 83.05 70.87 83.53C59.58 85.07 49.02 82.55 38.97 77.47C25.67 70.74 14.77 61.06 5.25999 49.72C3.45999 47.57 1.76999 45.32 -0.0100098 43.06C7.39999 32.8 16.08 23.99 26.17 16.44C22.05 13.02 18.05 9.7 13.98 6.32C15.73 4.19 17.43 2.14 19.2 0C29.02 8.14 38.74 16.2 48.54 24.33C53.68 20.07 59.56 18 66.23 18.41C71.83 18.76 76.72 20.88 80.95 24.53C87.66 30.32 92.84 42.55 85.94 55.33C89.43 58.23 92.94 61.14 96.47 64.07C104.96 58.09 112.31 51.01 118.94 42.88C116.4 40.09 113.96 37.26 111.36 34.6C104.4 27.47 96.75 21.2 87.89 16.54C80.01 12.39 71.71 9.67 62.69 10.29C59.16 10.53 55.67 11.44 52.17 12.06C51.6 12.16 51.05 12.38 50.34 12.59C49.46 10.01 48.61 7.49 47.65 4.67C50.71 3.97 53.64 3.14 56.63 2.65C70.77 0.34 83.57 4.19 95.56 11.42C108.59 19.27 119.28 29.66 128.32 41.82C128.56 42.14 128.86 42.42 129.14 42.73V43.23ZM55.12 29.79C63.19 36.48 71.25 43.16 79.33 49.86C82.74 43.56 80.83 35.13 75 30.29C69.33 25.58 60.55 25.34 55.12 29.79ZM49.88 36.09C46.49 42.43 48.4 50.86 54.22 55.67C59.91 60.37 68.71 60.61 74.09 56.16C66.04 49.49 58 42.82 49.88 36.09Z"
+          fill="currentColor"
+        />
+        <path
+          d="M113.74 2.01001H105.73V10.07H113.74V2.01001Z"
+          fill="currentColor"
+        />
+        <path
+          d="M23.5 75.8799H15.51V83.9199H23.5V75.8799Z"
+          fill="currentColor"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip-eye-off">
+          <rect width="129.14" height="85.96" fill="white" />
+        </clipPath>
+      </defs>
     </svg>
   );
 }

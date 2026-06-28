@@ -3,11 +3,12 @@
 import { FileDownloadIcon, UserPlusIcon } from "@/components/icons";
 import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { PdfTextLink } from "../ui/PdfTextLink";
 
 export function InviteSection() {
   const { t } = useLanguage();
   return (
-    <section id="invite" className="scroll-mt-24 bg-white py-20 px-12">
+    <section id="invite" className="scroll-mt-24 bg-neutral-50 py-20 px-5 sm:px-12">
       <div className="mx-auto grid w-full max-w-8xl items-center gap-10 md:grid-cols-2">
         <div>
           <div className="flex flex-col gap-4">
@@ -16,31 +17,33 @@ export function InviteSection() {
               {t.invite.title}
             </h2>
 
-            <div>
-              <p className="text-lg">
+            <div className="leading-9">
+              <p className="text-2xl md:text-[32px]">
                 {t.invite.ownerPrefix}{" "}
-                <span className="font-semibold text-krib-red">{t.invite.ownerReward}</span>
+                <span className=" text-krib-red">{t.invite.ownerReward}</span>
               </p>
-              <p className="text-lg">
+              <p className="text-2xl md:text-[32px]">
                 {t.invite.helperPrefix}{" "}
-                <span className="font-semibold text-krib-red">{t.invite.helperReward}</span>
+                <span className=" text-krib-red">{t.invite.helperReward}</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-stone-600">{t.invite.subtitle}</p>
+            <p className="mt-2 text-sm text-stone-600">{t.invite.subtitle}
+              <br />
+              <PdfTextLink pdfTitle={t.invite.referralCta} pdfLines={[t.invite.subtitle]}>
+                {t.invite.referralCta}
+              </PdfTextLink>
+            </p>
           </div>
 
-          <AppStoreButtons className="mt-5" />
-
-          <a
-            href="#download"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-stone-700 transition-colors hover:text-krib-red"
-          >
-            {t.invite.referralCta}
-            <FileDownloadIcon className="h-5 w-5 shrink-0" />
-          </a>
+          <div className="mt-6 flex w-fit flex-col items-start gap-6">
+            <p className="text-[30px] font-semibold text-krib-red">
+              {t.rules.getAppTitle}
+            </p>
+            <AppStoreButtons compact />
+          </div>
         </div>
 
-        <div className="flex h-80 items-center justify-center md:h-96">
+        <div className="flex h-72 items-center justify-center md:h-96 md:justify-end">
           <img
             src="/images/invite-illustration.svg"
             alt={t.invite.alt}

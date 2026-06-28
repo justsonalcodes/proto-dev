@@ -3,7 +3,7 @@
 /* ---- krib brand tokens ---- */
 @theme {
   --color-krib-red: #7C1414;
-  --color-krib-red-dark: #6e1818;
+  --color-krib-red-dark: #720B11;
   --color-krib-cream: #fdf6ef;
   --color-krib-pink-soft: #FFEBEB;
   --color-neutral-50: #fafafa;
@@ -56,4 +56,26 @@ html {
   letter-spacing: -0.01em;
   color: var(--color-neutral-50);
 }
+
+/* ---- announcement dialog motion ---- */
+@keyframes dialog-pop {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes dialog-leave {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: scale(0.97) translateY(6px); }
+}
+@keyframes dialog-backdrop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dialog-backdrop-leave {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.dialog-pop { animation: dialog-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.dialog-leave { animation: dialog-leave 0.18s ease-in forwards; }
+.dialog-backdrop { animation: dialog-backdrop 0.25s ease-out; }
+.dialog-backdrop-leave { animation: dialog-backdrop-leave 0.18s ease-in forwards; }
 

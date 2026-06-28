@@ -28,8 +28,8 @@ export function WhySection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="why" className="scroll-mt-24 bg-neutral-100 py-16 px-12 ">
-      <div className="mx-auto w-full max-w-8xl px-5 ">
+    <section id="why" className="scroll-mt-24 bg-neutral-100 py-16 px-5 sm:px-12">
+      <div className="mx-auto w-full max-w-8xl">
         <h2 className="flex flex-wrap items-center gap-3 text-3xl font-semibold text-[var(--color-neutral-950)] md:text-5xl">
           <KribLogo className="h-11 w-auto" /> {t.why.title}
         </h2>

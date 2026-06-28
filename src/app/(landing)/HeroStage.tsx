@@ -24,18 +24,23 @@ export function HeroStage() {
       slides={content.slides}
       className="relative isolate flex min-h-[max(100svh,1000px)] flex-col overflow-hidden bg-stone-900 text-white"
       dotsLeft={
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex w-full flex-col items-stretch gap-4 lg:items-start">
           <HelperGetsJobsButton
             title={content.helperButton.title}
             subtitle={content.helperButton.subtitle}
             ariaLabel={content.helperButton.ariaLabel}
             href="/helper"
           />
-          <AppStoreButtons className="gap-6" />
+          {/* Below desktop the hero stacks vertically, so the download buttons
+              are shown only once (under the Owner card) to avoid a duplicated
+              row. Both sides show again at lg+. */}
+          <div className="hidden w-full lg:block">
+            <AppStoreButtons className="gap-6" />
+          </div>
         </div>
       }
       dotsRight={
-        <div className="flex flex-col items-end gap-4">
+        <div className="flex w-full flex-col items-stretch gap-4 lg:items-end">
           <OwnerSeeksWorkersButton
             title={content.ownerButton.title}
             subtitle={content.ownerButton.subtitle}
@@ -54,7 +59,7 @@ export function HeroStage() {
 
       {/* ── Pitch / copy (from screen top; sits under top bar) ───────── */}
       <div className="absolute inset-x-0 top-0 z-10 px-5 sm:px-20 ">
-        <div className="max-w-md lg:max-w-lg bg-[#00000066] pt-[96px] px-[36px] pb-[24px] rounded-bl-3xl rounded-br-3xl">
+        <div className="max-w-md lg:max-w-lg bg-[#00000066] pt-[96px] px-6 pb-6 sm:px-9 sm:pb-6 rounded-bl-3xl rounded-br-3xl">
           <Image
             src={content.wordmarkSrc}
             alt={content.wordmarkAlt}

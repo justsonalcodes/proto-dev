@@ -39,7 +39,7 @@ export function HeroRoleButton({
       <span
         className={`relative z-10 flex h-full min-h-[100px] shrink-0 items-center justify-center gap-5 sm:gap-4 ${padding} ${flexDirection}`}
       >
-        <span className="shrink-0 [&_svg]:h-[72px] [&_svg]:w-[72px] sm:[&_svg]:h-[88px] sm:[&_svg]:w-[88px]">
+        <span className="shrink-0 [&_svg]:h-16 [&_svg]:w-16 lg:[&_svg]:h-[88px] lg:[&_svg]:w-[88px]">
           {avatar}
         </span>
         <span
@@ -47,10 +47,10 @@ export function HeroRoleButton({
             pointerSide === "left" ? "items-start text-left" : "items-end text-right"
           }`}
         >
-          <span className="text-[64px] font-extrabold leading-none tracking-tight">
+          <span className="text-5xl font-extrabold leading-none tracking-tight lg:text-[64px]">
             {title}
           </span>
-          <span className="mt-1 text-[24px] font-semibold leading-tight text-white/95">
+          <span className="mt-1 text-lg font-semibold leading-tight text-white/95 lg:text-[24px]">
             {subtitle}
           </span>
         </span>

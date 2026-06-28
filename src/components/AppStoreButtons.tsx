@@ -2,33 +2,37 @@ import { AppleIcon, GooglePlayIcon } from "@/components/icons";
 
 type Props = {
   className?: string;
+  /** Size buttons to their content instead of stretching to the container width. */
+  compact?: boolean;
 };
+
+const buttonBaseClassName =
+  "flex items-center justify-center gap-0 rounded-lg bg-black px-3 py-3 text-white transition-colors hover:bg-stone-900 border border-neutral-600 md:justify-start md:gap-3 md:px-4";
 
 /**
  * Google Play + App Store download buttons.
  * Used in the hero and the Invite & Earn section.
  */
-export function AppStoreButtons({ className = "" }: Props) {
+export function AppStoreButtons({ className = "", compact = false }: Props) {
+  const gridClassName = compact ? "inline-grid w-auto" : "grid w-full";
+  const buttonClassName = compact
+    ? `${buttonBaseClassName} w-auto`
+    : `${buttonBaseClassName} w-full`;
+
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
-      <a
-        href="#download"
-        className="flex items-center gap-2 rounded-lg bg-black px-3 py-2 text-white transition-colors hover:bg-stone-900 sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-2.5 lg:gap-3 lg:px-5 lg:py-3"
-      >
-        <GooglePlayIcon className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
-        <span className="text-left leading-tight">
-          <span className="block text-[0.625rem] font-medium leading-none sm:text-xs lg:text-sm">GET IT ON</span>
-          <span className="block text-base font-semibold leading-tight sm:text-lg lg:text-2xl">Google Play</span>
+    <div className={`${gridClassName} grid-cols-2 gap-6 ${className}`}>
+      <a href="#download" className={buttonClassName}>
+        <GooglePlayIcon className="h-[46px] w-[46px] shrink-0" />
+        <span className="hidden flex-col text-left md:flex">
+          <span className="block text-base font-medium leading-none">GET IT ON</span>
+          <span className="block text-[20px] font-semibold leading-tight ">Google Play</span>
         </span>
       </a>
-      <a
-        href="#download"
-        className="flex items-center gap-2 rounded-lg bg-black px-3 py-2 text-white transition-colors hover:bg-stone-900 sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-2.5 lg:gap-3 lg:px-5 lg:py-3"
-      >
-        <AppleIcon className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
-        <span className="text-left leading-tight">
-          <span className="block text-[0.625rem] font-medium leading-none sm:text-xs lg:text-sm">Download on the</span>
-          <span className="block text-base font-semibold leading-tight sm:text-lg lg:text-2xl">App Store</span>
+      <a href="#download" className={buttonClassName}>
+        <AppleIcon className="h-[53px] w-[53px] shrink-0" />
+        <span className="hidden flex-col text-left md:flex">
+          <span className="block text-base font-medium leading-none">Download on the</span>
+          <span className="block text-[24px] font-semibold leading-tight">App Store</span>
         </span>
       </a>
     </div>

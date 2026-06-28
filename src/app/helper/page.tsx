@@ -1,9 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { WhySection } from "@/components/sections/WhySection";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { RulesSection } from "@/components/sections/RulesSection";
+import { HelperWhySection } from "@/components/sections/HelperWhySection";
+import { HelperHowItWorks } from "@/components/sections/HelperHowItWorks";
+import { HelperWorkRules } from "@/components/sections/HelperWorkRules";
 import { WarrantySection } from "@/components/sections/WarrantySection";
+import { HelperGetPaid } from "@/components/sections/HelperGetPaid";
 import { InviteSection } from "@/components/sections/InviteSection";
 import { Footer } from "@/components/layout/Footer";
 
@@ -12,10 +13,11 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
-      <WhySection />
-      <HowItWorks />
-      <RulesSection />
+      <HelperWhySection />
+      <HelperHowItWorks />
+      <HelperWorkRules />
       <WarrantySection />
+      <HelperGetPaid />
       <InviteSection />
       <Footer />
     </main>

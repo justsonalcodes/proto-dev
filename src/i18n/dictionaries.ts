@@ -41,6 +41,23 @@ const en = {
       },
     ],
   },
+  whyHelper: {
+    title: "Why krib",
+    cards: [
+      {
+        title: "Visible Work Profile",
+        body: "Show your real skills, service scope, price, Do & Don’t, certificates, and work history so customers know why they should choose you.",
+      },
+      {
+        title: "Better Jobs",
+        body: "Get matched with jobs that fit your skills, location, and availability. The clearer your profile, the easier customers can trust and hire you.",
+      },
+      {
+        title: "Get Paid Safely",
+        body: "Work with clear job terms, QR check-in, proof of work, warranty, and fair refund flow so every job has a clear process from start to finish.",
+      },
+    ],
+  },
   how: {
     title: "How it works",
     subtitle:
@@ -51,6 +68,42 @@ const en = {
       { title: "Approve and stay protected", alt: "Approve completed work and stay protected" },
     ],
     cta: "Read Owner quick guide PDF",
+  },
+  howHelper: {
+    title: "How it works",
+    subtitle:
+      "From building your profile to getting paid, here's how krib keeps every job clear and secure.",
+    steps: [
+      { title: "Build a profile that stands out", alt: "Helper creates a visible work profile showing their skills" },
+      { title: "Apply for the right jobs", alt: "Helper browses jobs that match their skills and applies" },
+      { title: "Get paid safely", alt: "Helper checks in with QR, submits proof of work, and gets paid securely" },
+    ],
+    cta: "Read Helper quick guide PDF",
+  },
+  helperGetPaid: {
+    title: "Get Paid",
+    steps: [
+      {
+        title: "Approve Work",
+        body: "Take photos or videos to show the work is complete.",
+        alt: "Helper submitting photos and videos as proof of completed work",
+      },
+      {
+        title: "Get approved",
+        body: "The Owner confirms completion and the warranty starts.",
+        alt: "Owner approving completed work and starting the warranty",
+      },
+      {
+        title: "Receive payment",
+        body: "After the warranty period ends, payment goes to your wallet.",
+        alt: "Payment released to the helper's wallet after the warranty ends",
+      },
+      {
+        title: "Build reputation",
+        body: "Good work improves your profile and helps you earn more.",
+        alt: "Helper profile reputation improving with good work",
+      },
+    ],
   },
   rules: {
     title: "Rules & Fees",
@@ -76,12 +129,19 @@ const en = {
         title: "Owner no-show",
         body: "If the Helper arrives and waits as required, the job may be closed in full.",
       },
-      {
-        title: "No hidden withdrawal fee",
-        body: "No hidden withdrawal fee — krib does not charge Owner or Helper withdrawal fees.",
-      },
     ],
+    getAppTitle: "Get the App and start today",
     cta: "Read full rules PDF",
+  },
+  workRules: {
+    title: "Work Rules",
+    steps: [
+      { title: "Respond fast", body: "Accept job offers within the required time.", alt: "Helper accepts a job offer within the required time" },
+      { title: "Check in properly", body: "Start every job with QR check-in.", alt: "Helper starts a job with QR check-in" },
+      { title: "Send extra Offers", body: "Use krib for extra time, materials, or services.", alt: "Helper sends an extra offer for added time, materials, or services" },
+      { title: "Cancel through the app", body: "Request cancellation and wait for Owner confirmation.", alt: "Helper requests a cancellation through the app and waits for Owner confirmation" },
+      { title: "Follow warranty steps", body: "Handle claims through the krib process.", alt: "Helper handles warranty claims through the krib process" },
+    ],
   },
   warranty: {
     title: "Warranty",
@@ -90,7 +150,7 @@ const en = {
     steps: [
       { label: "Approve Work", alt: "Approve completed work with confidence" },
       { label: "Claim up to 2 Times", alt: "Claim warranty support up to two times" },
-      { label: "Fair Refund Support", alt: "Fair refund support when work is not as agreed" },
+      { label: "Then, Fair Refund Support starts", alt: "Fair refund support when work is not as agreed" },
     ],
     cta: "Read full warranty guide PDF",
   },
@@ -166,6 +226,23 @@ const th: Dictionary = {
       },
     ],
   },
+  whyHelper: {
+    title: "ทำไม krib",
+    cards: [
+      {
+        title: "โปรไฟล์งานที่เห็นได้จริง",
+        body: "โชว์ทักษะจริงของคุณ ขอบเขตการให้บริการ ราคา สิ่งที่ทำและไม่ทำ ใบรับรอง และประวัติการทำงาน เพื่อให้ลูกค้ารู้ว่าทำไมควรเลือกคุณ",
+      },
+      {
+        title: "งานที่ดีกว่า",
+        body: "รับงานที่เหมาะกับทักษะ สถานที่ และเวลาที่คุณพร้อม ยิ่งโปรไฟล์ของคุณชัดเจนเท่าไร ลูกค้ายิ่งไว้วางใจและจ้างคุณได้ง่ายขึ้นเท่านั้น",
+      },
+      {
+        title: "รับเงินอย่างปลอดภัย",
+        body: "ทำงานด้วยเงื่อนไขที่ชัดเจน เช็คอินด้วย QR หลักฐานการทำงาน การรับประกัน และกระบวนการคืนเงินที่เป็นธรรม เพื่อให้ทุกงานมีขั้นตอนชัดเจนตั้งแต่ต้นจนจบ",
+      },
+    ],
+  },
   how: {
     title: "วิธีการใช้งาน",
     subtitle: "เรียนรู้ขั้นตอนการทำงานของเราเพื่อให้การทำงานของคุณปลอดภัยตั้งแต่ต้นจนจบ",
@@ -175,6 +252,41 @@ const th: Dictionary = {
       { title: "อนุมัติแล้วได้รับการคุ้มครอง", alt: "อนุมัติงานที่เสร็จแล้วและได้รับการคุ้มครอง" },
     ],
     cta: "อ่านคู่มือฉบับย่อสำหรับเจ้าของบ้าน (PDF)",
+  },
+  howHelper: {
+    title: "วิธีการใช้งาน",
+    subtitle: "ตั้งแต่การสร้างโปรไฟล์จนถึงการได้รับเงิน นี่คือวิธีที่ krib ทำให้ทุกงานชัดเจนและปลอดภัย",
+    steps: [
+      { title: "สร้างโปรไฟล์ที่โดดเด่น", alt: "ผู้ช่วยงานสร้างโปรไฟล์การทำงานที่โชว์ทักษะของตน" },
+      { title: "สมัครงานที่เหมาะกับคุณ", alt: "ผู้ช่วยงานท่องดูงานที่ตรงกับทักษะและส่งคำขอ" },
+      { title: "รับเงินอย่างปลอดภัย", alt: "ผู้ช่วยงานเช็คอินด้วย QR ส่งหลักฐานการทำงาน และรับเงินอย่างปลอดภัย" },
+    ],
+    cta: "อ่านคู่มือฉบับย่อสำหรับผู้ช่วยงาน (PDF)",
+  },
+  helperGetPaid: {
+    title: "รับเงินค่าจ้าง",
+    steps: [
+      {
+        title: "อนุมัติงาน",
+        body: "ถ่ายภาพหรือวิดีโอเพื่อแสดงว่างานเสร็จสมบูรณ์",
+        alt: "ผู้ช่วยงานส่งภาพถ่ายและวิดีโอเป็นหลักฐานงานที่เสร็จสมบูรณ์",
+      },
+      {
+        title: "ได้รับการอนุมัติ",
+        body: "เจ้าของบ้านยืนยันงานเสร็จสมบูรณ์ และการรับประกันเริ่มต้นขึ้น",
+        alt: "เจ้าของบ้านอนุมัติงานที่เสร็จแล้วและเริ่มการรับประกัน",
+      },
+      {
+        title: "รับเงิน",
+        body: "หลังระยะเวลารับประกันสิ้นสุด เงินจะเข้ากระเป๋าเงินของคุณ",
+        alt: "ปล่อยเงินเข้ากระเป๋าเงินของผู้ช่วยงานหลังการรับประกันสิ้นสุด",
+      },
+      {
+        title: "สร้างชื่อเสียง",
+        body: "งานที่ดียกระดับโปรไฟล์ของคุณและช่วยให้คุณมีรายได้มากขึ้น",
+        alt: "ชื่อเสียงโปรไฟล์ผู้ช่วยงานดีขึ้นจากงานที่ดี",
+      },
+    ],
   },
   rules: {
     title: "กฎกติกาและค่าธรรมเนียม",
@@ -200,12 +312,19 @@ const th: Dictionary = {
         title: "เจ้าของบ้านไม่อยู่",
         body: "หากผู้ช่วยงานมาถึงและรอตามที่กำหนด งานอาจถูกปิดโดยเรียกค่าจ้างเต็มจำนวน",
       },
-      {
-        title: "ไม่มีค่าถอนเงินแอบแฝง",
-        body: "ไม่มีค่าถอนเงินแอบแฝง — krib ไม่เรียกเก็บค่าธรรมเนียมการถอนเงินจากเจ้าของบ้านหรือผู้ช่วยงาน",
-      },
     ],
+    getAppTitle: "ดาวน์โหลดแอปและเริ่มใช้งานวันนี้",
     cta: "อ่านกฎกติกาฉบับเต็ม (PDF)",
+  },
+  workRules: {
+    title: "กฎการทำงาน",
+    steps: [
+      { title: "ตอบรับรวดเร็ว", body: "รับข้อเสนองานภายในเวลาที่กำหนด", alt: "ผู้ช่วยงานรับข้อเสนองานภายในเวลาที่กำหนด" },
+      { title: "เช็คอินให้ถูกต้อง", body: "เริ่มต้นทุกงานด้วยการเช็คอินผ่าน QR", alt: "ผู้ช่วยงานเริ่มต้นงานด้วยการเช็คอินผ่าน QR" },
+      { title: "ส่งข้อเสนอเพิ่มเติม", body: "ใช้ krib สำหรับเวลา วัสดุ หรือบริการเพิ่มเติม", alt: "ผู้ช่วยงานส่งข้อเสนอเพิ่มเติมสำหรับเวลา วัสดุ หรือบริการ" },
+      { title: "ยกเลิกผ่านแอป", body: "แจ้งขอยกเลิกและรอการยืนยันจากเจ้าของบ้าน", alt: "ผู้ช่วยงานแจ้งขอยกเลิกผ่านแอปและรอการยืนยันจากเจ้าของบ้าน" },
+      { title: "ทำตามขั้นตอนการรับประกัน", body: "ดำเนินการร้องเรียกผ่านกระบวนการของ krib", alt: "ผู้ช่วยงานดำเนินการร้องเรียกผ่านกระบวนการของ krib" },
+    ],
   },
   warranty: {
     title: "การรับประกัน",

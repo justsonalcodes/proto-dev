@@ -92,12 +92,18 @@ export function Carousel({
       {children}
 
       {(dotsLeft || dotsRight || (showDots && count > 1)) && (
-        <div className="relative z-10 flex items-end justify-between gap-4 px-5 pb-20 sm:px-20">
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-            {dotsLeft}
-          </div>
+        <div
+          className={`relative z-10 mx-auto flex w-full max-w-lg flex-col gap-5 px-5 pb-16 lg:max-w-none lg:flex-row lg:items-end lg:gap-4  ${
+            dotsLeft || dotsRight ? "lg:justify-between" : "lg:justify-center"
+          }`}
+        >
+          {dotsLeft && (
+            <div className="order-1 flex w-full min-w-0 flex-col items-stretch gap-4 lg:order-none lg:w-auto lg:flex-1 lg:items-start">
+              {dotsLeft}
+            </div>
+          )}
           {showDots && count > 1 && (
-            <div className="flex shrink-0 items-center self-end justify-center gap-2.5 pb-1">
+            <div className="order-last flex w-full shrink-0 items-center justify-center gap-2.5 pb-1 lg:order-none lg:w-auto lg:self-end">
               {slides.map((slide, i) => (
                 <button
                   key={slide.image}
@@ -116,9 +122,11 @@ export function Carousel({
               ))}
             </div>
           )}
-          <div className="flex min-w-0 flex-1 flex-col items-end gap-4">
-            {dotsRight}
-          </div>
+          {dotsRight && (
+            <div className="order-2 flex w-full min-w-0 flex-col items-stretch gap-4 lg:order-none lg:w-auto lg:flex-1 lg:items-end">
+              {dotsRight}
+            </div>
+          )}
         </div>
       )}
 
