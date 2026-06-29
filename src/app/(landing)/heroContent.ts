@@ -104,8 +104,8 @@ const th: HeroContent = {
   wordmarkSrc: "/images/hero-wordmark-th.svg",
   wordmarkAlt: "krib — ทักษะที่มองเห็นได้",
   description1:
-    "krib เป็นแอป Helper สำหรับจองผู้ช่วยที่ไว้ใจได้ทำงานในชีวิตประจำวัน เห็นทักษะชัดเจนและเงื่อนไขก่อนจ้าง",
-  guaranteeLine: "ไม่เสี่ยง คืนเงินได้",
+    "แอพเรียกคนมาช่วยทำงาน ที่คุณเห็นระดับทักษะ พร้อมเงื่อนไขทำงานก่อน",
+  guaranteeLine: "ไม่เสี่ยง รับประกันคืนเงิน",
   ownerButton: {
     title: "Owner",
     subtitle: "เพื่อหาคนทำงาน",

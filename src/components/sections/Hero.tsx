@@ -27,6 +27,15 @@ const OWNER_SLIDE_IMAGES: HeroSlideInput[] = [
 
 const HELPER_SLIDE_IMAGES: HeroSlideInput[] = [
   {
+    image: "/images/helper-carousel/AC Cleaner H@3x 4 (1) copy.png",
+    mobileImage: "/images/helper-carousel/mobile/Property 1=Default (1).png",
+    mobileImageWidth: 1206,
+    mobileImageHeight: 2301,
+    mobileImagePosition: "center center",
+    alt: "Helper cleaning an air conditioner on the job",
+    caption: "Skilled work",
+  },
+  {
     image: "/images/helper-carousel/Owner_welcome_H2 2.png",
     mobileImage: "/images/helper-carousel/mobile/Owner_welcome_H2 2 (1).png",
     mobileImageWidth: 1206,
@@ -43,15 +52,7 @@ const HELPER_SLIDE_IMAGES: HeroSlideInput[] = [
     alt: "Homeowner welcoming a krib Helper at the door",
     caption: "Trusted work",
   },
-  {
-    image: "/images/helper-carousel/AC Cleaner H@3x 4 (1) copy.png",
-    mobileImage: "/images/helper-carousel/mobile/Property 1=Default (1).png",
-    mobileImageWidth: 1206,
-    mobileImageHeight: 2301,
-    mobileImagePosition: "center center",
-    alt: "Helper cleaning an air conditioner on the job",
-    caption: "Skilled work",
-  },
+
 ];
 
 type HeroProps = {
@@ -96,7 +97,7 @@ export function Hero({ variant = "owner" }: HeroProps) {
             </p>
             <AppStoreButtons
               responsiveMobile
-              className="mt-3 lg:mt-7 flex-col lg:flex-row gap-3"
+              className="mt-3 lg:mt-7 flex-col lg:flex-row gap-5"
             />
           </div>
         </div>

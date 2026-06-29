@@ -136,7 +136,7 @@ export function Carousel({
 
       {(dotsLeft || dotsRight || (showDots && count > 1)) && (
         <div
-          className={`relative z-10 flex w-full shrink-0 flex-col gap-5 px-5 pb-4 lg:pb-16 lg:max-w-none lg:flex-row lg:items-end lg:gap-4 ${
+          className={`relative z-10 flex w-full shrink-0 flex-col gap-10 px-5 pb-10 lg:pb-16 lg:max-w-none lg:flex-row lg:items-end lg:gap-4 ${
             dotsLeft || dotsRight ? "lg:justify-between" : "lg:justify-center"
           }${dotsBarClassName ? ` ${dotsBarClassName}` : ""}`}
         >

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Fragment, useEffect, useState } from "react";
 import { ChevronLeftIcon, MenuIcon } from "@/components/icons";
 import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
 import { KribLogo } from "@/components/ui/KribLogo";
@@ -17,7 +18,7 @@ type NavbarProps = {
 };
 
 export function Navbar({ variant }: NavbarProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const nav = variant === "owner" ? t.navOwner : t.navHelper;
   const [expanded, setExpanded] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -32,9 +33,11 @@ export function Navbar({ variant }: NavbarProps) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="hidden lg:flex items-center py-1 px-3 max-w-8xl mx-auto justify-end">
-        <LanguageSwitch />
-      </div>
+      {!expanded && (
+        <div className="hidden lg:flex items-center py-1 px-3 max-w-8xl mx-auto justify-end">
+          <LanguageSwitch />
+        </div>
+      )}
       <div
         className={`mx-auto transition-all duration-300 ${
           expanded ? "w-full max-w-none" : "mt-1 w-[94%] max-w-8xl"
@@ -49,32 +52,41 @@ export function Navbar({ variant }: NavbarProps) {
           >
             <div className="flex items-center justify-between gap-16">
               {/* Brand */}
-              <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href="/"
+                aria-label="krib home"
+                className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-90"
+              >
                 <img
                   src="/images/Frame%2090%20(2).svg"
-                  alt="krib"
+                  alt=""
                   className="h-14 w-auto lg:hidden"
                 />
                 <div className="hidden shrink-0 items-center gap-2 lg:flex">
                   <KribLogo inverted className="h-8 w-auto lg:text-stone-900" />
-                  <KribTagline inverted className="h-10 w-auto lg:text-stone-900" />
+                  {locale === "th" ? (
+                    <img
+                      src="/images/Frame%201%20(3).svg"
+                      alt=""
+                      className="h-10 w-auto"
+                    />
+                  ) : (
+                    <KribTagline inverted className="h-10 w-auto lg:text-stone-900" />
+                  )}
                 </div>
-              </div>
+              </Link>
 
               {/* Mode tab + section links (desktop only) */}
               <nav className="hidden min-w-0 flex-col items-start gap-1.5 lg:flex">
-                <span className="flex items-center gap-1 whitespace-nowrap text-2xl font-semibold text-neutral-950">
+                <span className="flex items-center gap-3 whitespace-nowrap text-2xl font-semibold text-neutral-950">
                   <ChevronLeftIcon className="h-4 w-4 shrink-0" />
                   {nav.roleLabel}
                 </span>
-                <div className="flex flex-nowrap gap-3 items-center ml-6 text-base font-medium text-neutral-950">
+                <div className="flex flex-nowrap items-center gap-3 ml-6 text-base font-medium text-neutral-950">
                   {nav.links.map((link, index) => (
-                    <span key={link.href} className="flex items-center">
+                    <Fragment key={link.href}>
                       {index > 0 && (
-                        <span
-                          aria-hidden="true"
-                          className="px-2 text-neutral-400"
-                        >
+                        <span aria-hidden="true" className="text-neutral-400">
                           |
                         </span>
                       )}
@@ -84,7 +96,7 @@ export function Navbar({ variant }: NavbarProps) {
                       >
                         {link.label}
                       </a>
-                    </span>
+                    </Fragment>
                   ))}
                 </div>
               </nav>

@@ -7,8 +7,6 @@ export function HeroRoleHelperAvatar({ className = "" }: Props) {
     <img
       src="/images/hero-role-avatar-helper.svg"
       alt=""
-      width={108}
-      height={108}
       aria-hidden
       className={className}
     />

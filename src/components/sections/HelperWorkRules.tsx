@@ -31,7 +31,7 @@ export function HelperWorkRules() {
             pdfTitle={t.workRules.title}
             pdfLines={t.workRules.steps.map((step) => step.title)}
           >
-            Read full rules PDF
+            {t.workRules.cta}
           </PdfTextLink>
         </h2>
         <p className="mt-3 text-left text-neutral-600">{t.workRules.subtitle}</p>
@@ -67,10 +67,10 @@ export function HelperWorkRules() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-2 p-4 py-2 text-left"
+                  className="flex w-full items-center justify-between gap-2 pr-4 py-2 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-xl inline-flex items-center gap-2 font-semibold text-neutral-950">
+                  <span className="text-base font-medium inline-flex items-center gap-2 text-neutral-950">
                     {step.title}
                   </span>
                   <ChevronDownIcon
@@ -78,13 +78,13 @@ export function HelperWorkRules() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="flex flex-col gap-3 px-4 pb-4">
-                    <p className="mt-2 text-base text-neutral-600">{step.body}</p>
+                  <div className="flex flex-col gap-3 pr-4 pb-4">
+                    <p className="mt-2 text-xs font-normal text-neutral-600">{step.body}</p>
                     <div className="flex mt-4 justify-center">
                       <img
                         src={stepImages[index]}
                         alt={step.alt}
-                        className="h-[100px] w-auto max-w-full object-contain lg:h-[120px]"
+                        className="h-[90px] lg:h-[120px] w-auto max-w-full object-contain"
                       />
                     </div>
                   </div>
@@ -93,13 +93,13 @@ export function HelperWorkRules() {
             );
           })}
         </div>
-        <div className="mx-auto mt-3 lg:mt-6 flex w-fit flex-col items-start gap-3 ">
+        <div className="mx-auto mt-3 lg:mt-6 flex w-full flex-col items-start gap-3 ">
           <h3 className="w-full text-center text-[30px] font-semibold text-krib-red">
             {t.rules.getAppTitle}
           </h3>
           <AppStoreButtons 
               responsiveMobile
-              className=" flex-col lg:flex-row gap-3"
+              className=" justify-center flex-row gap-3"
             />
         </div>
       </div>

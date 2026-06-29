@@ -23,7 +23,7 @@ export function HowItWorks() {
           <div className="flex items-center justify-center gap-2">
           {t.how.title}
           <PdfTextLink pdfTitle={t.how.title} pdfLines={t.how.steps.map((step) => step.title)}>
-            Read owner quick guide (PDF)
+            {t.how.cta}
           </PdfTextLink>
           </div>
         </h2>
@@ -55,7 +55,10 @@ export function HowItWorks() {
           <h3 className="text-[30px] w-full font-semibold text-center text-krib-red">
             {t.rules.getAppTitle}
           </h3>
-          <AppStoreButtons compact />
+          <AppStoreButtons
+            responsiveMobile
+            className=" justify-center flex-row gap-3"
+          />
         </div>
       </div>
     </section>

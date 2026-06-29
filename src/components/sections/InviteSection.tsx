@@ -33,6 +33,7 @@ export function InviteSection({ className }: Props) {
                 {t.invite.referralCta}
               </PdfTextLink>
             </h2>
+            <p className="mt-3 text-left text-neutral-600">{t.invite.subtitle}</p>
 
             <div className="leading-9">
               <p className="text-2xl md:text-[32px]">
@@ -44,27 +45,26 @@ export function InviteSection({ className }: Props) {
                 <span className=" text-krib-red text-nowrap">{t.invite.helperReward}</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-stone-600">{t.invite.subtitle}</p>
-          </div>
-
-          <div className="mt-6 flex w-full justify-center flex-col items-start gap-6">
-            <p className="text-[30px] text-center w-full font-semibold text-krib-red">
-              {t.rules.getAppTitle}
-            </p>
-            <AppStoreButtons
-              responsiveMobile
-              className="mt-3 lg:mt-7 flex-col lg:flex-row gap-3"
-            />
           </div>
         </div>
 
-        <div className="flex h-72 items-center justify-center md:h-96 md:justify-end">
+        <div className="flex h-72 items-center justify-center md:row-span-2 md:h-96 md:justify-end">
           <img
             src="/images/invite-illustration.svg"
             alt={t.invite.alt}
             width={432}
             height={386}
             className="h-full w-auto max-w-full object-contain"
+          />
+        </div>
+
+        <div className="mt-3 flex w-full flex-col items-start justify-center gap-3">
+          <p className="w-full text-left text-[30px] font-semibold text-krib-red">
+            {t.rules.getAppTitle}
+          </p>
+          <AppStoreButtons
+            responsiveMobile
+            className=" justify-start flex-row gap-3"
           />
         </div>
       </div>

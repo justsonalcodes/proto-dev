@@ -1,4 +1,7 @@
+"use client";
+
 import { AppleIcon, GooglePlayIcon } from "@/components/icons";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "small" | "default";
@@ -114,6 +117,7 @@ export function AppStoreButtons({
   responsiveMobile = false,
   compact = false,
 }: Props) {
+  const { t } = useLanguage();
   const styles = getStyles(size, responsiveMobile);
 
   return (
@@ -136,10 +140,10 @@ export function AppStoreButtons({
         <GooglePlayIcon className={cn(styles.googleIcon, "shrink-0")} />
         <span className="flex flex-col text-left">
           <span className={cn("block font-medium leading-none", styles.googleLabelTop)}>
-            GET IT ON
+            {t.appStore.googleTop}
           </span>
           <span className={cn("block font-semibold leading-tight", styles.googleLabelBottom)}>
-            Google Play
+            {t.appStore.googleBottom}
           </span>
         </span>
       </a>
@@ -154,10 +158,10 @@ export function AppStoreButtons({
         <AppleIcon className={cn(styles.appleIcon, "shrink-0")} />
         <span className="flex flex-col text-left">
           <span className={cn("block font-medium leading-none", styles.appleLabelTop)}>
-            Download on the
+            {t.appStore.appleTop}
           </span>
           <span className={cn("block font-semibold leading-tight", styles.appleLabelBottom)}>
-            App Store
+            {t.appStore.appleBottom}
           </span>
         </span>
       </a>

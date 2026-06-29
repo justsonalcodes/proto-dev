@@ -34,7 +34,7 @@ export function WarrantySection() {
             pdfTitle={t.warranty.title}
             pdfLines={[t.warranty.subtitle]}
           >
-            Warranty guide (PDF)
+            {t.warranty.cta}
           </PdfTextLink>
         </p>
 
@@ -69,7 +69,10 @@ export function WarrantySection() {
           <h3 className="text-[30px] font-semibold w-full text-center text-krib-red">
             {t.rules.getAppTitle}
           </h3>
-          <AppStoreButtons className="mt-7 flex-col lg:flex-row gap-3" />
+          <AppStoreButtons
+            responsiveMobile
+            className=" justify-center flex-row gap-3"
+          />
         </div>
       </div>
     </section>

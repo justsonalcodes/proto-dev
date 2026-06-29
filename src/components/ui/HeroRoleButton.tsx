@@ -14,14 +14,14 @@ export type HeroRoleButtonProps = {
 };
 
 const bubbleConfig = {
-  left: { viewBox: "0 0 427 158", padding: "pl-14 pr-7" },
-  right: { viewBox: "0 0 430 158", padding: " pr-14 pl-5" },
+  left: { viewBox: "0 0 427 158", padding: "pl-10 lg:pl-14 pr-7" },
+  right: { viewBox: "0 0 430 158", padding: "pr-10 lg:pr-14 pl-5" },
 } as const;
 
 const wrapperClassName = (align: "start" | "end") =>
   align === "end"
-    ? "ml-auto flex max-w-[400px] min-w-[340px] shrink-0 justify-start hover:opacity-90"
-    : "flex max-w-[400px] min-w-[340px] shrink-0 justify-start hover:opacity-90";
+    ? "ml-auto flex shrink-0 justify-start hover:opacity-90 overflow-hidden"
+    : "flex  shrink-0 justify-start hover:opacity-90 overflow-hidden";
 
 export function HeroRoleButton({
   title,
@@ -44,24 +44,24 @@ export function HeroRoleButton({
     >
       <BubbleShell pointerSide={pointerSide} />
       <span
-        className={`relative z-10 flex h-full min-h-[100px] shrink-0 items-center justify-center gap-5 sm:gap-4 ${padding} ${flexDirection}`}
+        className={`relative z-10 rpo flex h-full  shrink-0 items-center justify-center gap-5 sm:gap-4 ${padding} ${flexDirection}`}
       >
-        <span className="shrink-0 [&_svg]:h-16 [&_svg]:w-16 lg:[&_svg]:h-[88px] lg:[&_svg]:w-[88px]">
+        <span className="shrink-0 [&_img]:h-20 [&_img]:w-20 lg:[&_img]:h-[108px] lg:[&_img]:w-[108px]">
           {avatar}
         </span>
         <span
           className={`flex shrink-0 flex-col justify-center text-[#FAFAFA] ${
             pointerSide === "left"
               ? "items-start text-left"
-              : "items-end text-right"
+              : "items-start text-right"
           }`}
         >
-          <span className="text-5xl font-extrabold leading-none tracking-tight lg:text-[64px]">
+          <span className="text-4xl font-extrabold leading-none tracking-tight lg:text-[64px]">
             {title}
           </span>
-          <span className="mt-1 text-lg font-semibold leading-tight text-white/95 lg:text-[24px]">
+          <span className="mt-1 text-base font-semibold leading-tight text-white/95 lg:text-[24px]">
             {subtitle}
-          </span>
+          </span> 
         </span>
       </span>
     </span>

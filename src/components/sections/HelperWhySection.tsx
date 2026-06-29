@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 import { KribLogo } from "@/components/ui/KribLogo";
-import { ChevronDownIcon } from "@/components/icons";
+import { ChevronDownIcon, ScoreBadge8PercentIcon, ScoreBadgeA9Icon, ScoreBadgeE9Icon } from "@/components/icons";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const cardImages = [
@@ -55,10 +55,10 @@ export function HelperWhySection() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-2 p-4 py-2 text-left"
+                  className="flex w-full items-center justify-between gap-2 pr-4 py-2 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-xl inline-flex items-center gap-2 font-semibold text-neutral-950">
+                  <span className="text-base inline-flex items-center gap-2 font-medium text-neutral-950">
                     {card.title}
                   </span>
                   <ChevronDownIcon
@@ -66,13 +66,22 @@ export function HelperWhySection() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="flex flex-col gap-3 px-4 pb-4">
-                    <p className="mt-2 text-base text-neutral-600">{card.body}</p>
+                  <div className="flex flex-col gap-3 pr-4 pb-4">
+                    <p className="mt-2 text-xs font-normal text-neutral-600">
+                      {card.title == t.whyHelper.cards[0].title && (
+                        <span className="flex gap-2">
+                          <ScoreBadgeA9Icon className="h-10 w-7 shrink-0" />
+                          <ScoreBadge8PercentIcon className="h-10 w-7 shrink-0" />
+                          <ScoreBadgeE9Icon className="h-10 w-7 shrink-0" />
+                        </span>
+                      )}
+                      {card.body}
+                    </p>
                     <div className="flex mt-4 justify-center">
                       <img
                         src={cardImages[index]}
                         alt={card.title}
-                        className="h-[120px] w-auto max-w-full object-contain"
+                        className="h-[90px] lg:h-[120px] w-auto max-w-full object-contain"
                       />
                     </div>
                   </div>

@@ -29,8 +29,8 @@ export function HeroStage() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-[55%] bg-linear-to-t from-black via-black/65 to-transparent"
         />
       }
-      dotsLeft={
-        <div className="flex w-full flex-col gap-4 items-start">
+      dotsRight={
+        <div className="flex w-full flex-col gap-4 items-end">
           <HelperGetsJobsButton
             title={content.helperButton.title}
             subtitle={content.helperButton.subtitle}
@@ -45,8 +45,8 @@ export function HeroStage() {
           </div>
         </div>
       }
-      dotsRight={
-        <div className="flex w-full flex-col gap-4 items-end">
+      dotsLeft={
+        <div className="flex w-full flex-col gap-4 items-start">
           <OwnerSeeksWorkersButton
             title={content.ownerButton.title}
             subtitle={content.ownerButton.subtitle}
@@ -64,7 +64,7 @@ export function HeroStage() {
 
       {/* ── Pitch / copy (from screen top; sits under top bar) ───────── */}
       <div className="lg:absolute inset-x-0 lg:top-0 z-10 px-5 lg:px-20 ">
-        <div className="max-w-md lg:max-w-lg  lg:bg-[#00000066] pt-3 lg:pt-[96px] p-0 pb-4  lg:px-9 lg:pb-6 rounded-bl-3xl rounded-br-3xl">
+        <div className="max-w-3xs lg:max-w-lg  lg:bg-[#00000066] pt-3 lg:pt-[96px] p-0 pb-4  lg:px-9 lg:pb-6 rounded-bl-3xl rounded-br-3xl">
           {/* remove it when small screen */}
           <div className="hidden lg:block">
             <Image

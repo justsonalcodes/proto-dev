@@ -23,8 +23,7 @@ export function OwnerSeeksWorkersButton({
       title={title}
       subtitle={subtitle}
       ariaLabel={ariaLabel}
-      pointerSide="left"
-      align="end"
+      pointerSide="right"
       avatar={<HeroRoleOwnerAvatar />}
       href={onClick ? undefined : href}
       onClick={onClick}

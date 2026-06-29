@@ -28,7 +28,7 @@ export function HelperGetPaid() {
             pdfTitle={t.howHelper.title}
             pdfLines={t.howHelper.steps.map((step) => step.title)}
           >
-            Read helper quick guide (PDF)
+            {t.helperGetPaid.cta}
           </PdfTextLink>
         </h2>
         <p className="mt-3 text-left text-neutral-600">{t.helperGetPaid.subtitle}</p>
@@ -60,7 +60,7 @@ export function HelperGetPaid() {
           </h3>
           <AppStoreButtons
               responsiveMobile
-              className="flex-col lg:flex-row gap-3"
+              className=" justify-center flex-row gap-3"
             />
         </div>
       </div>

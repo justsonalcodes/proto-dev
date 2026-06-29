@@ -23,7 +23,7 @@ export function HelperGetsJobsButton({
       title={title}
       subtitle={subtitle}
       ariaLabel={ariaLabel}
-      pointerSide="right"
+      pointerSide="left"
       avatar={<HeroRoleHelperAvatar />}
       href={onClick ? undefined : href}
       onClick={onClick}

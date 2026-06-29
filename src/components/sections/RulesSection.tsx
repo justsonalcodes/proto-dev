@@ -36,10 +36,10 @@ export function RulesSection() {
             >
               <div className="flex flex-col gap-2">
 
-              <h4 className="text-xl font-semibold text-neutral-950">
+              <h4 className="text-2xl font-semibold text-neutral-950">
                 {card.title}
               </h4>
-              <p className="text-base text-[#4A5565]">{card.body}</p>
+              <p className="text-base font-normal text-[#4A5565]">{card.body}</p>
               </div>
               <div className=" flex  w-full items-center justify-center rounded-xl text-center text-[64px] font-semibold text-[#101828]">
                 {renderCardVisual(card)}
@@ -57,10 +57,10 @@ export function RulesSection() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-2 p-4 text-left"
+                  className="flex w-full items-center justify-between gap-2 pr-4 py-2 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-xl font-semibold text-neutral-950">
+                  <span className="text-base font-medium text-neutral-950">
                     {card.title}
                   </span>
                   <ChevronDownIcon
@@ -68,8 +68,8 @@ export function RulesSection() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="flex flex-col gap-4 px-4 pb-4">
-                    <p className="text-base text-[#4A5565]">{card.body}</p>
+                  <div className="flex flex-col gap-4 pr-4 pb-4">
+                    <p className="text-xs font-normal text-[#4A5565]">{card.body}</p>
                     <div className="flex w-full items-center justify-center rounded-xl text-center text-5xl font-semibold text-[#101828]">
                       {renderCardVisual(card)}
                     </div>
@@ -87,7 +87,7 @@ export function RulesSection() {
             </h4>
             <p className="text-base text-neutral-600">{t.rules.infoCards[0].body} <br />
               <PdfTextLink pdfTitle={t.rules.infoCards[0].title} pdfLines={[t.rules.infoCards[0].body]}>
-                Details of Rules & Fees
+                {t.rules.detailsCta}
               </PdfTextLink>
             </p>
             <EyeOffIcon size="xl" className="mt-16 shrink-0" />
@@ -100,7 +100,10 @@ export function RulesSection() {
             <p className="text-[30px] font-semibold text-krib-red">
               {t.rules.getAppTitle}
             </p>
-            <AppStoreButtons />
+            <AppStoreButtons
+              responsiveMobile
+              className=" justify-center flex-row gap-3"
+            />
           </div>
         </div>
 
