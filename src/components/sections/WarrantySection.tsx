@@ -33,6 +33,7 @@ export function WarrantySection() {
           <PdfTextLink
             pdfTitle={t.warranty.title}
             pdfLines={[t.warranty.subtitle]}
+            mobileIcon={false}
           >
             {t.warranty.cta}
           </PdfTextLink>

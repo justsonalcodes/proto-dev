@@ -5,6 +5,7 @@ import { GetPaidIcon } from "@/components/icons";
 import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { PdfTextLink } from "../ui/PdfTextLink";
+import { TextWithBreaks } from "../ui/TextWithBreaks";
 
 const stepImages = [
   "/images/helper-getpaid/Frame%20102.svg",
@@ -21,13 +22,13 @@ export function HelperGetPaid() {
        className="scroll-mt-24 bg-white py-10 sm:py-16 px-5 sm:px-12"
     >
       <div className="mx-auto w-full max-w-8xl">
-        <h2 className="flex w-full flex-wrap items-center gap-3 text-3xl font-semibold text-[var(--color-neutral-950)] md:text-5xl">
+        <h2 className="flex w-full items-start gap-3 text-3xl font-semibold text-[var(--color-neutral-950)] md:items-center md:text-5xl">
           <GetPaidIcon className="h-12 w-12 shrink-0" />
-          {t.helperGetPaid.title}
+          <TextWithBreaks>{t.helperGetPaid.title}</TextWithBreaks>
           <PdfTextLink
             pdfTitle={t.howHelper.title}
             pdfLines={t.howHelper.steps.map((step) => step.title)}
-          >
+            >
             {t.helperGetPaid.cta}
           </PdfTextLink>
         </h2>

@@ -22,6 +22,8 @@ type Props = {
   pdfTitle?: string;
   /** Body lines rendered beneath the title. */
   pdfLines?: string[];
+  /** On small screens, show the file-down icon instead of the text label. */
+  mobileIcon?: boolean;
 } & ComponentPropsWithoutRef<"button">;
 
 /** Reduce a React node to its plain-text content (for the default PDF title). */
@@ -101,6 +103,7 @@ export function PdfTextLink({
   fileName = "document.pdf",
   pdfTitle,
   pdfLines = [],
+  mobileIcon = true,
   type = "button",
   className = "",
   onClick,
@@ -119,22 +122,31 @@ export function PdfTextLink({
       type={type}
       onClick={handleClick}
       className={cn(
-        "inline-flex shrink-0 items-center self-end rounded p-0.5 transition-colors duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krib-red/40 ml-auto md:ml-0 md:self-auto md:p-0 md:pt-3 md:text-base md:font-normal md:text-krib-red md:underline md:underline-offset-2 md:decoration-2 md:hover:text-krib-red-dark md:hover:opacity-100",
+        "inline-flex shrink-0   items-center rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krib-red/40",
+        mobileIcon
+          ? "self-end p-0.5 hover:opacity-70 ml-auto md:ml-0 md:self-auto md:p-0 md:pt-3 md:text-base md:font-normal md:text-krib-red md:underline md:underline-offset-2 md:decoration-2 md:hover:text-krib-red-dark md:hover:opacity-100"
+          : "p-0 pt-3 text-base font-normal text-krib-red underline underline-offset-2 decoration-2 hover:text-krib-red-dark",
         className,
       )}
       {...props}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/file-down.svg"
-        alt=""
-        width={37}
-        height={37}
-        aria-hidden
-        className="mb-1 md:hidden"
-      />
-      <span className="hidden md:inline">{children}</span>
-      {label ? <span className="sr-only  md:hidden">{label}</span> : null}
+      {mobileIcon ? (
+        <div className="flex h-full items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/file-down.svg"
+            alt=""
+            width={37}
+            height={37}
+            aria-hidden
+            className="mb-1  md:hidden"
+          />
+          <span className="hidden md:inline">{children}</span>
+          {label ? <span className="sr-only md:hidden">{label}</span> : null}
+        </div>
+      ) : (
+        children
+      )}
     </button>
   );
 }

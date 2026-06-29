@@ -86,8 +86,8 @@ export function RulesSection() {
               {t.rules.infoCards[0].title}
             </h4>
             <p className="text-base text-neutral-600">{t.rules.infoCards[0].body} <br />
-              <PdfTextLink pdfTitle={t.rules.infoCards[0].title} pdfLines={[t.rules.infoCards[0].body]}>
-                {t.rules.detailsCta}
+              <PdfTextLink pdfTitle={t.rules.infoCards[0].title} pdfLines={[t.rules.infoCards[0].body]} mobileIcon={false}>
+                {t.rules.detailsCta} da
               </PdfTextLink>
             </p>
             <EyeOffIcon size="xl" className="mt-16 shrink-0" />
