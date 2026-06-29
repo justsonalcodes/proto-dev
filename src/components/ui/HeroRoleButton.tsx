@@ -6,6 +6,7 @@ export type HeroRoleButtonProps = {
   subtitle: string;
   ariaLabel: string;
   pointerSide?: "left" | "right";
+  align?: "start" | "end";
   avatar: ReactNode;
   href?: string;
   onClick?: () => void;
@@ -13,27 +14,33 @@ export type HeroRoleButtonProps = {
 };
 
 const bubbleConfig = {
-  left: {  viewBox: "0 0 427 158", padding: "pl-14 pr-7" },
-  right: {  viewBox: "0 0 430 158", padding: " pr-14 pl-5" },
+  left: { viewBox: "0 0 427 158", padding: "pl-14 pr-7" },
+  right: { viewBox: "0 0 430 158", padding: " pr-14 pl-5" },
 } as const;
 
+const wrapperClassName = (align: "start" | "end") =>
+  align === "end"
+    ? "ml-auto flex max-w-[400px] min-w-[340px] shrink-0 justify-start hover:opacity-90"
+    : "flex max-w-[400px] min-w-[340px] shrink-0 justify-start hover:opacity-90";
 
 export function HeroRoleButton({
   title,
   subtitle,
   ariaLabel,
   pointerSide = "left",
+  align = "start",
   avatar,
   href,
   onClick,
   className = "",
 }: HeroRoleButtonProps) {
   const { padding } = bubbleConfig[pointerSide];
-  const flexDirection = pointerSide === "left" ? "flex-row" : "flex-row-reverse";
+  const flexDirection =
+    pointerSide === "left" ? "flex-row" : "flex-row-reverse";
 
   const content = (
     <span
-      className={`relative block w-full shrink-0 transition-transform duration-150 active:scale-[0.98] py-5 ${className}`}
+      className={`relative block w-full min-w-0 shrink-0 transition-transform duration-150 active:scale-[0.98] py-2 lg:py-5 ${className}`}
     >
       <BubbleShell pointerSide={pointerSide} />
       <span
@@ -44,7 +51,9 @@ export function HeroRoleButton({
         </span>
         <span
           className={`flex shrink-0 flex-col justify-center text-[#FAFAFA] ${
-            pointerSide === "left" ? "items-start text-left" : "items-end text-right"
+            pointerSide === "left"
+              ? "items-start text-left"
+              : "items-end text-right"
           }`}
         >
           <span className="text-5xl font-extrabold leading-none tracking-tight lg:text-[64px]">
@@ -60,30 +69,31 @@ export function HeroRoleButton({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} aria-label={ariaLabel} className="block shrink-0 text-left">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className={`${wrapperClassName(align)} text-left`}
+      >
         {content}
       </button>
     );
   }
 
-  const linkClassName =
-    "inline-flex w-full shrink-0 items-center gap-4 hover:opacity-90";
-
   if (href?.startsWith("/")) {
     return (
-      <Link href={href} aria-label={ariaLabel} className={linkClassName}>
+      <Link href={href} aria-label={ariaLabel} className={wrapperClassName(align)}>
         {content}
       </Link>
     );
   }
 
   return (
-    <a href={href} aria-label={ariaLabel} className={linkClassName}>
+    <a href={href} aria-label={ariaLabel} className={wrapperClassName(align)}>
       {content}
     </a>
   );
 }
-
 
 function BubbleShell({ pointerSide }: { pointerSide: "left" | "right" }) {
   const { viewBox } = bubbleConfig[pointerSide];

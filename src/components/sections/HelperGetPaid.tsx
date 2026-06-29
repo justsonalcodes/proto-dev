@@ -1,9 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { SecurePaymentIcon } from "@/components/icons";
+import { GetPaidIcon } from "@/components/icons";
 import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { PdfTextLink } from "../ui/PdfTextLink";
 
 const stepImages = [
   "/images/helper-getpaid/Frame%20102.svg",
@@ -17,44 +18,50 @@ export function HelperGetPaid() {
   return (
     <section
       id="get-paid"
-      className="scroll-mt-24 bg-white py-16 px-5 sm:px-12"
+       className="scroll-mt-24 bg-white py-10 sm:py-16 px-5 sm:px-12"
     >
-      <div className="mx-auto w-full max-w-8xl text-center">
-        <h2 className="flex flex-wrap items-center gap-3 text-3xl font-semibold text-black md:text-5xl">
-          <SecurePaymentIcon className="h-12 w-12 shrink-0" />
-          <span>{t.helperGetPaid.title}</span>
+      <div className="mx-auto w-full max-w-8xl">
+        <h2 className="flex w-full flex-wrap items-center gap-3 text-3xl font-semibold text-[var(--color-neutral-950)] md:text-5xl">
+          <GetPaidIcon className="h-12 w-12 shrink-0" />
+          {t.helperGetPaid.title}
+          <PdfTextLink
+            pdfTitle={t.howHelper.title}
+            pdfLines={t.howHelper.steps.map((step) => step.title)}
+          >
+            Read helper quick guide (PDF)
+          </PdfTextLink>
         </h2>
+        <p className="mt-3 text-left text-neutral-600">{t.helperGetPaid.subtitle}</p>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-[48px] grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {t.helperGetPaid.steps.map((step, index) => (
-            <div key={step.title} className="flex flex-col gap-3">
-              <div className="flex items-center justify-center">
+            <div
+              key={step.title}
+              className="flex flex-col gap-0 sm:gap-2 rounded-2xl"
+            >
+              <span className="font-semibold text-neutral-950 text-lg lg:text-xl">
+                {step.title}
+              </span>
+              <p className="text-base text-neutral-600">{step.body}</p>
+              <div className="flex mt-4 justify-center">
                 <img
                   src={stepImages[index]}
                   alt={step.alt}
-                  className="h-[200px] w-auto max-w-full object-contain"
+                  className="h-[140px] w-auto max-w-full object-contain lg:h-[150px]"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-krib-red p-2 text-2xl text-neutral-50">
-                  {index + 1}
-                </span>
-                <span className="text-[20px] font-semibold text-neutral-950">
-                  {step.title}
-                </span>
-              </div>
-              <p className="text-center text-base text-neutral-600">
-                {step.body}
-              </p>
             </div>
           ))}
         </div>
 
-        <div className="mx-auto mt-6 flex w-fit flex-col items-start gap-6">
+        <div className="mx-auto mt-3 lg:mt-6 flex w-fit flex-col items-start gap-3 ">
           <h3 className="w-full text-center text-[30px] font-semibold text-krib-red">
             {t.rules.getAppTitle}
           </h3>
-          <AppStoreButtons compact />
+          <AppStoreButtons
+              responsiveMobile
+              className="flex-col lg:flex-row gap-3"
+            />
         </div>
       </div>
     </section>

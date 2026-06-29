@@ -5,6 +5,15 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 export type CarouselSlide = {
   image: string;
+  /** Portrait crop for viewports below `lg`. Falls back to `image` when omitted. */
+  mobileImage?: string;
+  /** Intrinsic width/height for `mobileImage` (keeps mobile framing stable on resize). */
+  mobileImageWidth?: number;
+  mobileImageHeight?: number;
+  /** CSS object-position for the desktop image (default: `center top`). */
+  imagePosition?: string;
+  /** CSS object-position for the mobile image (default: `center top`). */
+  mobileImagePosition?: string;
   alt: string;
   /** Used in dot button aria-labels. */
   caption?: string;
@@ -13,11 +22,15 @@ export type CarouselSlide = {
 type CarouselProps = {
   slides: CarouselSlide[];
   children: ReactNode;
+  /** Absolutely positioned on the section (e.g. bottom scrim over footer). */
+  overlay?: ReactNode;
   /** Rendered below the dot indicators. */
   footer?: ReactNode;
   /** Flank the dot indicators on the left / right (e.g. role CTAs). */
   dotsLeft?: ReactNode;
   dotsRight?: ReactNode;
+  /** Extra classes for the dots / flank bar (below main content). */
+  dotsBarClassName?: string;
   interval?: number;
   className?: string;
   showDots?: boolean;
@@ -32,9 +45,11 @@ const DEFAULT_INTERVAL = 6000;
 export function Carousel({
   slides,
   children,
+  overlay,
   footer,
   dotsLeft,
   dotsRight,
+  dotsBarClassName,
   interval = DEFAULT_INTERVAL,
   className,
   showDots = true,
@@ -74,31 +89,59 @@ export function Carousel({
       onMouseLeave={() => setHover(false)}
     >
       <div className="absolute inset-0 -z-10">
-        {slides.map((slide, i) => (
-          <Image
-            key={slide.image}
-            src={slide.image}
-            alt={slide.alt}
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className={`object-cover object-[center_0%] brightness-[0.72] transition-opacity duration-[1200ms] ease-in-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+        {slides.map((slide, i) => {
+          const visible = i === index;
+          const fadeClass = `brightness-[0.72] transition-opacity duration-[1200ms] ease-in-out ${
+            visible ? "opacity-100" : "opacity-0"
+          }`;
+
+          return (
+            <div key={slide.image} className="absolute inset-0">
+              {slide.mobileImage ? (
+                <Image
+                  src={slide.mobileImage}
+                  alt={slide.alt}
+                  fill
+                  priority={i === 0}
+                  sizes="100vw"
+                  style={{
+                    objectPosition:
+                      slide.mobileImagePosition ?? "center top",
+                  }}
+                  className={`object-cover lg:hidden ${fadeClass}`}
+                />
+              ) : null}
+              <Image
+                src={slide.image}
+                alt={slide.mobileImage ? "" : slide.alt}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                aria-hidden={slide.mobileImage ? true : undefined}
+                style={{
+                  objectPosition: slide.imagePosition ?? "center top",
+                }}
+                className={`object-cover ${
+                  slide.mobileImage ? "hidden lg:block" : ""
+                } ${fadeClass}`}
+              />
+            </div>
+          );
+        })}
       </div>
+
+      {overlay}
 
       {children}
 
       {(dotsLeft || dotsRight || (showDots && count > 1)) && (
         <div
-          className={`relative z-10 mx-auto flex w-full max-w-lg flex-col gap-5 px-5 pb-16 lg:max-w-none lg:flex-row lg:items-end lg:gap-4  ${
+          className={`relative z-10 flex w-full shrink-0 flex-col gap-5 px-5 pb-4 lg:pb-16 lg:max-w-none lg:flex-row lg:items-end lg:gap-4 ${
             dotsLeft || dotsRight ? "lg:justify-between" : "lg:justify-center"
-          }`}
+          }${dotsBarClassName ? ` ${dotsBarClassName}` : ""}`}
         >
           {dotsLeft && (
-            <div className="order-1 flex w-full min-w-0 flex-col items-stretch gap-4 lg:order-none lg:w-auto lg:flex-1 lg:items-start">
+            <div className=" flex w-full min-w-0 flex-col  gap-4  flex-1 items-start">
               {dotsLeft}
             </div>
           )}
@@ -123,7 +166,7 @@ export function Carousel({
             </div>
           )}
           {dotsRight && (
-            <div className="order-2 flex w-full min-w-0 flex-col items-stretch gap-4 lg:order-none lg:w-auto lg:flex-1 lg:items-end">
+            <div className="flex w-full min-w-0 flex-col gap-4 flex-1 items-end">
               {dotsRight}
             </div>
           )}

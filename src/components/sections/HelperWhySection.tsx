@@ -18,7 +18,7 @@ export function HelperWhySection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="why" className="scroll-mt-24 bg-neutral-100 py-16 px-5 sm:px-12">
+    <section id="why" className="scroll-mt-24 bg-neutral-100 py-10 sm:py-16 px-5 sm:px-12">
       <div className="mx-auto w-full max-w-8xl">
         <h2 className="flex flex-wrap items-center gap-3 text-3xl font-semibold text-[var(--color-neutral-950)] md:text-5xl">
           <KribLogo className="h-11 w-auto" /> {t.whyHelper.title}

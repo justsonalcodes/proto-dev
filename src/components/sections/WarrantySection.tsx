@@ -69,7 +69,7 @@ export function WarrantySection() {
           <h3 className="text-[30px] font-semibold w-full text-center text-krib-red">
             {t.rules.getAppTitle}
           </h3>
-          <AppStoreButtons compact />
+          <AppStoreButtons className="mt-7 flex-col lg:flex-row gap-3" />
         </div>
       </div>
     </section>

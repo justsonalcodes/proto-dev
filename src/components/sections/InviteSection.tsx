@@ -1,45 +1,60 @@
 "use client";
 
-import { FileDownloadIcon, UserPlusIcon } from "@/components/icons";
+import { UserPlusIcon } from "@/components/icons";
 import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { PdfTextLink } from "../ui/PdfTextLink";
+import { cn } from "@/lib/utils";
 
-export function InviteSection() {
+type Props = {
+  className?: string;
+};
+
+export function InviteSection({ className }: Props) {
   const { t } = useLanguage();
   return (
-    <section id="invite" className="scroll-mt-24 bg-neutral-50 py-20 px-5 sm:px-12">
+    <section
+      id="invite"
+      className={cn(
+        "scroll-mt-24 bg-neutral-50 py-20 px-5 sm:px-12",
+        className,
+      )}
+    >
       <div className="mx-auto grid w-full max-w-8xl items-center gap-10 md:grid-cols-2">
         <div>
           <div className="flex flex-col gap-4">
-            <h2 className="flex flex-wrap items-center gap-2 text-3xl font-semibold text-black md:text-5xl">
+            <h2 className="flex w-full flex-wrap items-center gap-2 text-3xl font-semibold text-black md:text-5xl">
               <UserPlusIcon className="h-12 w-12 shrink-0" />
               {t.invite.title}
+              <PdfTextLink
+                pdfTitle={t.invite.referralCta}
+                pdfLines={[t.invite.subtitle]}
+              >
+                {t.invite.referralCta}
+              </PdfTextLink>
             </h2>
 
             <div className="leading-9">
               <p className="text-2xl md:text-[32px]">
                 {t.invite.ownerPrefix}{" "}
-                <span className=" text-krib-red">{t.invite.ownerReward}</span>
+                <span className=" text-krib-red text-nowrap">{t.invite.ownerReward}</span>
               </p>
               <p className="text-2xl md:text-[32px]">
                 {t.invite.helperPrefix}{" "}
-                <span className=" text-krib-red">{t.invite.helperReward}</span>
+                <span className=" text-krib-red text-nowrap">{t.invite.helperReward}</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-stone-600">{t.invite.subtitle}
-              <br />
-              <PdfTextLink pdfTitle={t.invite.referralCta} pdfLines={[t.invite.subtitle]}>
-                {t.invite.referralCta}
-              </PdfTextLink>
-            </p>
+            <p className="mt-2 text-sm text-stone-600">{t.invite.subtitle}</p>
           </div>
 
-          <div className="mt-6 flex w-fit flex-col items-start gap-6">
-            <p className="text-[30px] font-semibold text-krib-red">
+          <div className="mt-6 flex w-full justify-center flex-col items-start gap-6">
+            <p className="text-[30px] text-center w-full font-semibold text-krib-red">
               {t.rules.getAppTitle}
             </p>
-            <AppStoreButtons compact />
+            <AppStoreButtons
+              responsiveMobile
+              className="mt-3 lg:mt-7 flex-col lg:flex-row gap-3"
+            />
           </div>
         </div>
 

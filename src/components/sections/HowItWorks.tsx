@@ -22,7 +22,7 @@ export function HowItWorks() {
           <SettingsIcon className="h-12 w-12 shrink-0" />
           <div className="flex items-center justify-center gap-2">
           {t.how.title}
-          <PdfTextLink className="self-end ml-4" pdfTitle={t.how.title} pdfLines={t.how.steps.map((step) => step.title)}>
+          <PdfTextLink pdfTitle={t.how.title} pdfLines={t.how.steps.map((step) => step.title)}>
             Read owner quick guide (PDF)
           </PdfTextLink>
           </div>

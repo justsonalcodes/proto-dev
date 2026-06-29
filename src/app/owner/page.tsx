@@ -10,8 +10,8 @@ import { Footer } from "@/components/layout/Footer";
 export default function Home() {
   return (
     <main>
-      <Navbar />
-      <Hero />
+      <Navbar variant="owner" />
+      <Hero variant="owner" />
       <WhySection />
       <HowItWorks />
       <RulesSection />

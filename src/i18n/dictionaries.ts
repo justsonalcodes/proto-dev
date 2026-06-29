@@ -6,9 +6,9 @@ export type Locale = "en" | "th";
  * to stay in sync (same keys / shape) — TypeScript will error if it drifts.
  */
 const en = {
-  nav: {
-    hireAsOwner: "Hire as owner",
-    findHelper: "Find a Helper",
+  navOwner: {
+    roleLabel: "Owner",
+    cta: "Find a Helper",
     links: [
       { href: "#why", label: "Why krib" },
       { href: "#how", label: "How it works" },
@@ -17,11 +17,30 @@ const en = {
       { href: "#invite", label: "Invite & Earn" },
     ],
   },
+  navHelper: {
+    roleLabel: "Helper",
+    cta: "Get the App",
+    links: [
+      { href: "#why", label: "Why krib" },
+      { href: "#how", label: "How it start" },
+      { href: "#get-jobs", label: "Get Jobs" },
+      { href: "#get-paid", label: "Get Paid" },
+      { href: "#rules", label: "Work Rules" },
+      { href: "#invite", label: "Invite & Earn" },
+    ],
+  },
   hero: {
     titleLine1: "Trust and Quality.",
     titleLine2: "Skill Made Visible.",
     subtitle:
       "Find trusted Helpers with visible skills, clear job terms, and real work profiles so hiring feels less like a gamble.",
+    alt: "Homeowner welcoming a Helper at the door",
+  },
+  helperHero: {
+    titleLine1: "Good Work Gets Seen.",
+    titleLine2: "Skill Made Visible.",
+    subtitle:
+      "Turn your real skills into better jobs, better trust, and a stronger work profile",
     alt: "Homeowner welcoming a Helper at the door",
   },
   why: {
@@ -70,10 +89,11 @@ const en = {
     cta: "Read Owner quick guide PDF",
   },
   howHelper: {
-    title: "How it works",
+    title: "How it start",
     subtitle:
       "From building your profile to getting paid, here's how krib keeps every job clear and secure.",
     steps: [
+      { title: "Get the app", alt: "Helper downloads the krib app on their phone to get started" },
       { title: "Build a profile that stands out", alt: "Helper creates a visible work profile showing their skills" },
       { title: "Apply for the right jobs", alt: "Helper browses jobs that match their skills and applies" },
       { title: "Get paid safely", alt: "Helper checks in with QR, submits proof of work, and gets paid securely" },
@@ -82,6 +102,7 @@ const en = {
   },
   helperGetPaid: {
     title: "Get Paid",
+    subtitle: "Good work gets recorded, paid, and remembered.",
     steps: [
       {
         title: "Approve Work",
@@ -133,8 +154,19 @@ const en = {
     getAppTitle: "Get the App and start today",
     cta: "Read full rules PDF",
   },
+  getJobs: {
+    title: "Get Jobs",
+    subtitle: "Clear job offers. Fast response. Better chances to get hired.",
+    steps: [
+      { title: "Stay ready", body: "Set your skills, price, location, and availability.", alt: "Helper sets skills, price, location, and availability to stay ready for jobs" },
+      { title: "Accept fast", body: "Respond to job offers within 3 minutes.", alt: "Helper responds to a job offer within three minutes" },
+      { title: "Get confirmed", body: "The Owner confirms and pays before the job starts.", alt: "Owner confirms and pays before the helper starts the job" },
+      { title: "Manage the job", body: "Use Job Order for location, chat, call, offers, and check-in.", alt: "Helper uses Job Order for location, chat, call, offers, and check-in" },
+    ],
+  },
   workRules: {
     title: "Work Rules",
+    subtitle: "Clear rules help protect your time, your work, and your income.",
     steps: [
       { title: "Respond fast", body: "Accept job offers within the required time.", alt: "Helper accepts a job offer within the required time" },
       { title: "Check in properly", body: "Start every job with QR check-in.", alt: "Helper starts a job with QR check-in" },
@@ -189,9 +221,9 @@ const en = {
 export type Dictionary = typeof en;
 
 const th: Dictionary = {
-  nav: {
-    hireAsOwner: "จ้างในฐานะเจ้าของบ้าน",
-    findHelper: "ค้นหาผู้ช่วยงาน",
+  navOwner: {
+    roleLabel: "เจ้าของบ้าน",
+    cta: "ค้นหาผู้ช่วยงาน",
     links: [
       { href: "#why", label: "ทำไม krib" },
       { href: "#how", label: "วิธีการใช้งาน" },
@@ -200,11 +232,30 @@ const th: Dictionary = {
       { href: "#invite", label: "เชิญและรับรางวัล" },
     ],
   },
+  navHelper: {
+    roleLabel: "Helper",
+    cta: "ดาวน์โหลดแอป",
+    links: [
+      { href: "#why", label: "ทำไม krib" },
+      { href: "#how", label: "วิธีการใช้งาน" },
+      { href: "#get-jobs", label: "รับงาน" },
+      { href: "#get-paid", label: "รับเงินค่าจ้าง" },
+      { href: "#rules", label: "กฎการทำงาน" },
+      { href: "#invite", label: "เชิญและรับรางวัล" },
+    ],
+  },
   hero: {
     titleLine1: "ความไว้วางใจและคุณภาพ",
     titleLine2: "ทำทักษะให้ประจักษ์",
     subtitle:
       "ค้นหาผู้ช่วยงานที่ไว้วางใจได้ พร้อมทักษะที่มองเห็นชัดเจน เงื่อนไขงานที่ตรงไปตรงมา และประวัติการทำงานจริง ให้การจ้างงานไม่ใช่การเสี่ยงโชคอีกต่อไป",
+    alt: "เจ้าของบ้านต้อนรับผู้ช่วยงานที่หน้าประตู",
+  },
+  helperHero: {
+    titleLine1: "งานดีได้รับการมองเห็น",
+    titleLine2: "ทำทักษะให้ประจักษ์",
+    subtitle:
+      "เปลี่ยนทักษะจริงของคุณให้เป็นงานที่ดีขึ้น ความไว้วางใจที่มากขึ้น และโปรไฟล์งานที่แข็งแกร่งขึ้น",
     alt: "เจ้าของบ้านต้อนรับผู้ช่วยงานที่หน้าประตู",
   },
   why: {
@@ -257,6 +308,7 @@ const th: Dictionary = {
     title: "วิธีการใช้งาน",
     subtitle: "ตั้งแต่การสร้างโปรไฟล์จนถึงการได้รับเงิน นี่คือวิธีที่ krib ทำให้ทุกงานชัดเจนและปลอดภัย",
     steps: [
+      { title: "ดาวน์โหลดแอป", alt: "ผู้ช่วยงานดาวน์โหลดแอป krib บนโทรศัพท์เพื่อเริ่มต้นใช้งาน" },
       { title: "สร้างโปรไฟล์ที่โดดเด่น", alt: "ผู้ช่วยงานสร้างโปรไฟล์การทำงานที่โชว์ทักษะของตน" },
       { title: "สมัครงานที่เหมาะกับคุณ", alt: "ผู้ช่วยงานท่องดูงานที่ตรงกับทักษะและส่งคำขอ" },
       { title: "รับเงินอย่างปลอดภัย", alt: "ผู้ช่วยงานเช็คอินด้วย QR ส่งหลักฐานการทำงาน และรับเงินอย่างปลอดภัย" },
@@ -265,6 +317,7 @@ const th: Dictionary = {
   },
   helperGetPaid: {
     title: "รับเงินค่าจ้าง",
+    subtitle: "งานที่ดีได้รับการบันทึก ได้รับค่าจ้าง และถูกจดจำ",
     steps: [
       {
         title: "อนุมัติงาน",
@@ -316,8 +369,19 @@ const th: Dictionary = {
     getAppTitle: "ดาวน์โหลดแอปและเริ่มใช้งานวันนี้",
     cta: "อ่านกฎกติกาฉบับเต็ม (PDF)",
   },
+  getJobs: {
+    title: "รับงาน",
+    subtitle: "ข้อเสนองานชัดเจน ตอบรับเร็ว โอกาสได้รับจ้างมากขึ้น",
+    steps: [
+      { title: "รักษาความพร้อม", body: "ตั้งค่าทักษะ ราคา สถานที่ และเวลาว่างของคุณ", alt: "ผู้ช่วยงานตั้งค่าทักษะ ราคา สถานที่ และเวลาว่างเพื่อรักษาความพร้อมรับงาน" },
+      { title: "ตอบรับรวดเร็ว", body: "ตอบรับข้อเสนองานภายใน 3 นาที", alt: "ผู้ช่วยงานตอบรับข้อเสนองานภายในสามนาที" },
+      { title: "รอยืนยัน", body: "เจ้าของบ้านยืนยันและชำระเงินก่อนเริ่มงาน", alt: "เจ้าของบ้านยืนยันและชำระเงินก่อนผู้ช่วยงานเริ่มงาน" },
+      { title: "จัดการงาน", body: "ใช้ Job Order สำหรับสถานที่ แชท โทร ข้อเสนอ และเช็คอิน", alt: "ผู้ช่วยงานใช้ Job Order สำหรับสถานที่ แชท โทร ข้อเสนอ และเช็คอิน" },
+    ],
+  },
   workRules: {
     title: "กฎการทำงาน",
+    subtitle: "กฎที่ชัดเจนช่วยปกป้องเวลา งาน และรายได้ของคุณ",
     steps: [
       { title: "ตอบรับรวดเร็ว", body: "รับข้อเสนองานภายในเวลาที่กำหนด", alt: "ผู้ช่วยงานรับข้อเสนองานภายในเวลาที่กำหนด" },
       { title: "เช็คอินให้ถูกต้อง", body: "เริ่มต้นทุกงานด้วยการเช็คอินผ่าน QR", alt: "ผู้ช่วยงานเริ่มต้นงานด้วยการเช็คอินผ่าน QR" },

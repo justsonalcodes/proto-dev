@@ -1,20 +1,20 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 /**
- * An underlined text link that downloads a PDF when clicked.
+ * A responsive PDF download control — file-down icon on small screens,
+ * underlined text label on md and up.
  *
  * The PDF is generated entirely in the browser — no server request, no static
  * asset, no third-party dependency. A minimal but spec-valid PDF document is
  * assembled as a string, wrapped in a Blob, and handed to the browser's
  * download mechanism via a temporary <a download> element.
- *
- * Visual spec: krib-red (#7C1414), weight 400, 16px, underlined.
  */
 
 type Props = {
-  /** The visible, underlined label. */
+  /** Visible label on md+; also used as the default PDF title. */
   children: ReactNode;
   /** Download file name (must end in `.pdf`). */
   fileName?: string;
@@ -106,8 +106,10 @@ export function PdfTextLink({
   onClick,
   ...props
 }: Props) {
+  const label = nodeToText(children);
+
   const handleClick: ComponentPropsWithoutRef<"button">["onClick"] = (event) => {
-    const blob = buildPdfBlob(pdfTitle ?? nodeToText(children), pdfLines);
+    const blob = buildPdfBlob(pdfTitle ?? label, pdfLines);
     downloadBlob(blob, fileName);
     onClick?.(event);
   };
@@ -116,10 +118,23 @@ export function PdfTextLink({
     <button
       type={type}
       onClick={handleClick}
-      className={`text-krib-red text-base font-normal underline underline-offset-2 decoration-2 transition-colors duration-200 hover:text-krib-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krib-red/40 rounded ${className}`}
+      className={cn(
+        "inline-flex shrink-0 items-center self-end rounded p-0.5 transition-colors duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-krib-red/40 ml-auto md:ml-0 md:self-auto md:p-0 md:pt-3 md:text-base md:font-normal md:text-krib-red md:underline md:underline-offset-2 md:decoration-2 md:hover:text-krib-red-dark md:hover:opacity-100",
+        className,
+      )}
       {...props}
     >
-      {children}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/file-down.svg"
+        alt=""
+        width={37}
+        height={37}
+        aria-hidden
+        className="mb-1 md:hidden"
+      />
+      <span className="hidden md:inline">{children}</span>
+      {label ? <span className="sr-only  md:hidden">{label}</span> : null}
     </button>
   );
 }

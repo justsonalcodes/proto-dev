@@ -14,7 +14,7 @@ export function Footer() {
           <KribLogoWhite className="h-16 w-auto shrink-0 md:h-20" />
           <SkillMadeVisibleLogo inverted className="h-16 w-auto shrink-0 md:h-20" />
           </div>
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:grid-cols-5">
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-8 text-sm sm:grid-cols-3 lg:grid-cols-5">
             {t.footer.columns.map((column) => (
               <div key={column.title} className="flex flex-col items-start text-left">
                 <div className="mb-3 text-[20px] font-semibold text-neutral-50">{column.title}</div>
@@ -29,7 +29,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className=" py-5 text-center text-base font-medium text-neutral-50 opacity-80">
+      <div className=" pt-15  text-center text-base font-medium text-neutral-50 opacity-80">
         {t.footer.copyright}
       </div>
     </footer>

@@ -22,9 +22,15 @@ export function HeroStage() {
   return (
     <Carousel
       slides={content.slides}
-      className="relative isolate flex min-h-[max(100svh,1000px)] flex-col overflow-hidden bg-stone-900 text-white"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-stone-900 text-white lg:min-h-[max(100svh,1000px)]"
+      overlay={
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-[55%] bg-linear-to-t from-black via-black/65 to-transparent"
+        />
+      }
       dotsLeft={
-        <div className="flex w-full flex-col items-stretch gap-4 lg:items-start">
+        <div className="flex w-full flex-col gap-4 items-start">
           <HelperGetsJobsButton
             title={content.helperButton.title}
             subtitle={content.helperButton.subtitle}
@@ -35,43 +41,45 @@ export function HeroStage() {
               are shown only once (under the Owner card) to avoid a duplicated
               row. Both sides show again at lg+. */}
           <div className="hidden w-full lg:block">
-            <AppStoreButtons className="gap-6" />
+            <AppStoreButtons size="small" />
           </div>
         </div>
       }
       dotsRight={
-        <div className="flex w-full flex-col items-stretch gap-4 lg:items-end">
+        <div className="flex w-full flex-col gap-4 items-end">
           <OwnerSeeksWorkersButton
             title={content.ownerButton.title}
             subtitle={content.ownerButton.subtitle}
             ariaLabel={content.ownerButton.ariaLabel}
             href="/owner"
           />
-          <AppStoreButtons className="gap-6" />
+          <div className="hidden  lg:block">
+            <AppStoreButtons size="small" />
+          </div>
         </div>
       }
     >
-      {/* ── Bottom fade for CTA legibility ─────────────────────────────── */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[55%] bg-gradient-to-t from-black via-black/65 to-transparent"
-      />
+      {/* Spacer fills space above pitch; carousel footer height is excluded via Carousel layout */}
+      <div className="min-h-0 flex-1" aria-hidden="true" />
 
       {/* ── Pitch / copy (from screen top; sits under top bar) ───────── */}
-      <div className="absolute inset-x-0 top-0 z-10 px-5 sm:px-20 ">
-        <div className="max-w-md lg:max-w-lg bg-[#00000066] pt-[96px] px-6 pb-6 sm:px-9 sm:pb-6 rounded-bl-3xl rounded-br-3xl">
-          <Image
-            src={content.wordmarkSrc}
-            alt={content.wordmarkAlt}
-            width={317}
-            height={147}
-            priority
-            className="h-auto w-full max-w-[280px] sm:max-w-[317px]"
-          />
-          <p className="mt-6 max-w-sm text-2xl leading-relaxed text-white/90">
+      <div className="lg:absolute inset-x-0 lg:top-0 z-10 px-5 lg:px-20 ">
+        <div className="max-w-md lg:max-w-lg  lg:bg-[#00000066] pt-3 lg:pt-[96px] p-0 pb-4  lg:px-9 lg:pb-6 rounded-bl-3xl rounded-br-3xl">
+          {/* remove it when small screen */}
+          <div className="hidden lg:block">
+            <Image
+              src={content.wordmarkSrc}
+              alt={content.wordmarkAlt}
+              width={317}
+              height={147}
+              priority
+              className="h-auto w-full max-w-[280px] sm:max-w-[317px]"
+            />
+          </div>
+          <p className="mt-6 max-w-sm text-base lg:text-2xl font-medium lg:font-normal leading-relaxed text-white/90">
             {content.description1}
           </p>
-          <p className="mt-7 text-lg font-extrabold text-amber-400 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+          <p className="lg:mt-7 text-base lg:text-lg font-extrabold text-amber-400 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
             {content.guaranteeLine}
           </p>
         </div>
@@ -92,9 +100,6 @@ export function HeroStage() {
           <LanguageSwitch />
         </div>
       </div>
-
-      {/* Spacer keeps carousel controls pinned to the bottom */}
-      <div className="flex-1" aria-hidden="true" />
     </Carousel>
   );
 }
